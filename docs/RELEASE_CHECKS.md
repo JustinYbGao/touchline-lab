@@ -3,8 +3,9 @@
 ## Source candidate
 
 - The staged public source passed `npm test`: **448 passed, 11 skipped** across 34 passing and 8 skipped files.
-- `npm run build` and `npm run build:server` passed in the staged directory using the existing dependencies matching the lockfile. This was not a fresh install on another operating system. The large frontend chunk advisory remains.
+- A normal `npm ci --no-audit --no-fund` installation succeeded in the independent public-source directory. After that fresh install, all 448 ordinary tests and both `npm run build` and `npm run build:server` passed again. The large frontend chunk advisory remains.
 - Runtime source matches the December 2 candidate archive, SHA-256 `c336963b90785c54e2b48e8fab52ad440c4af5a121b0cb8270e550588d8b720f`.
+- Packaging caught a temporary dependency symlink tracked by the initial snapshot. It was removed from the public branch, and the ignore pattern now covers both dependency directories and symlinks. The final source ZIP contains no symlinks or installed dependencies.
 - The source keeps `.kiro/`, the English README, MIT license, QA scripts and required regression fixtures.
 - It excludes the real environment file, private judge credentials, dependencies, build products, Metrica data and old release archives. The local provider key and actual judge password were checked against the staged files without printing them; neither was present.
 - The initial full-source whitespace check reports inherited whitespace in the two original font license files and two QA files; those originals were retained. The remaining imported files and new submission documentation passed the check.
