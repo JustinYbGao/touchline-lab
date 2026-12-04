@@ -1,0 +1,35 @@
+// LIVE provider run: imports a saved case, generates the coaching brief and practice from its recomputed evidence, exports the result.
+// Usage: node qa/coaching-output.mjs <case.json> <output-tag>
+import fs from 'node:fs';
+import { check, finish, launch, OUT, startDevApp } from './lib.mjs';
+const URL_BASE = await startDevApp();
+const [, , input, tag] = process.argv;
+const { browser, page, errors } = await launch();
+const api = []; page.on('response', r => { if (r.url().includes('/api/ai/') && !r.url().endsWith('/status')) api.push(`${r.url().split('/api/ai/')[1]} ${r.status()}`); });
+await page.goto(URL_BASE); await page.waitForTimeout(800);
+await page.locator('input[type=file]').first().setInputFiles(input);
+await page.waitForSelector('.workflow-next, .coach-notice.is-error', { timeout: 60000 });
+check('case imported', !(await page.locator('.coach-notice.is-error').count()));
+await page.goto(URL_BASE + '#compare'); await page.waitForSelector('.tactical-test-suite', { timeout: 60000 }).catch(() => {});
+await page.waitForTimeout(2500);
+await page.screenshot({ path: `${OUT}/live-${tag}-bench.png`, fullPage: true });
+await page.goto(URL_BASE + '#brief'); await page.waitForTimeout(1500);
+let t0 = Date.now();
+await page.getByRole('button', { name: /Generate|Write|Create/i }).first().click();
+await page.waitForFunction(() => /coaching brief is ready/i.test(document.body.innerText) || document.querySelector('.coach-notice.is-error'), null, { timeout: 280000 }).catch(() => {});
+console.log(`brief ${Math.round((Date.now() - t0) / 1000)} s`, api.join(', '));
+check('brief generated (recommendations may be absent when the verdict is insufficient-evidence)', /coaching brief is ready/i.test(await page.locator('body').innerText()), await page.locator('.coach-notice.is-error').first().innerText().catch(() => ''));
+fs.writeFileSync(`${OUT}/../evidence/kiro/${tag}-brief.txt`, await page.locator('.coach-content').innerText());
+await page.screenshot({ path: `${OUT}/live-${tag}-brief.png`, fullPage: true });
+await page.goto(URL_BASE + '#training'); await page.waitForTimeout(1500);
+t0 = Date.now();
+await page.getByRole('button', { name: /Generate practice|Update practice/ }).click();
+await page.waitForSelector('.coach-practice-card, .coach-notice.is-error', { timeout: 175000 }).catch(() => {});
+console.log(`practice ${Math.round((Date.now() - t0) / 1000)} s`, api.join(', '));
+check('practice generated', (await page.locator('.coach-practice-card').count()) > 0, await page.locator('.coach-notice.is-error').first().innerText().catch(() => ''));
+fs.writeFileSync(`${OUT}/../evidence/kiro/${tag}-practice.txt`, await page.locator('.coach-content').innerText());
+await page.screenshot({ path: `${OUT}/live-${tag}-practice.png`, fullPage: true });
+const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export' }).click()]);
+await download.saveAs(`docs/evidence/kiro/${tag}-case-with-brief-and-practice.json`);
+check('no page errors', errors.length === 0, errors[0]);
+await browser.close(); await finish();

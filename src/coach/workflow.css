@@ -1,0 +1,123 @@
+.coach-shell .coach-page-heading h1 { font-size: clamp(38px, 4vw, 55px); }
+.coach-shell .coach-page-heading { margin-bottom: 22px; }
+.workflow-nav-label { padding: 0 12px 5px; color: #a0ada9; font-size: 9px; text-transform: uppercase; letter-spacing: .13em; }
+.workflow-nav-tools { margin-top: 23px; padding-top: 20px; border-top: 1px solid var(--coach-line); }
+.coach-shell .coach-rail nav .workflow-tool-link { min-height: 40px; font-size: 12px; }
+.coach-shell .football-rail-art { min-height: 130px; }
+.football-rail-art > span { font-size: 29px; }
+.workflow-guide { margin-bottom: 24px; border: 1px solid var(--coach-line); border-radius: 5px; overflow: hidden; background: #121a19; }
+.workflow-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.workflow-steps li + li { border-left: 1px solid var(--coach-line); }
+.workflow-steps button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 18px 20px; text-align: left; }
+.workflow-steps button[aria-current='step'] { background: #253021; box-shadow: inset 0 -2px var(--coach-accent); }
+.workflow-steps button:disabled { opacity: .65; }
+.workflow-steps strong { display: block; font-size: 13px; font-weight: 600; }
+.workflow-steps small { display: block; color: var(--coach-muted); font-size: 11px; margin-top: 4px; }
+.workflow-step-number { display: grid; place-items: center; flex-shrink: 0; width: 29px; height: 29px; border: 1px solid #566148; border-radius: 50%; color: #d7e8bf; font-size: 12px; }
+.workflow-steps button[aria-current='step'] .workflow-step-number { color: #14200c; background: #ceff65; border-color: #ceff65; }
+.workflow-step-number.is-ready { color: #ceff65; border-color: #7e9b54; }
+.workflow-next { border-top: 1px solid var(--coach-line); padding: 17px 20px; display: flex; align-items: center; gap: 20px; justify-content: space-between; background: #18211c; }
+.workflow-next > div { min-width: 0; }
+.workflow-next p { max-width: 66ch; color: #ccd6c4; font-size: 13px; line-height: 1.6; }
+.workflow-next .coach-button { flex: 0 0 auto; }
+.workflow-example-label { display: inline-block; color: #ddc496; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+.workflow-training-hint { color: var(--coach-muted); font-size: 13px; margin-bottom: -7px; }
+.coach-shell .coach-intake { grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
+.coach-shell .coach-intake-form { padding: 26px; }
+.coach-shell .coach-intake-form .coach-card-heading { margin-bottom: 17px; }
+.coach-shell .coach-intake-form h2 { font-size: 21px; }
+.coach-intake-form .coach-field > label { font-size: 13px; font-weight: 500; color: #cbd5c5; }
+.coach-shell .coach-intake-form textarea { min-height: 190px; margin-top: 6px; background: #101816; line-height: 1.75; font-size: 14px; border-color: #4c5e41; padding: 17px; }
+.coach-shell .coach-intake-form textarea::placeholder { color: #8e9b89; }
+.intake-prompt-help { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: var(--coach-muted); }
+.intake-prompt-help button, .intake-notebook button { display: inline-flex; gap: 6px; align-items: center; color: var(--coach-accent); padding: 4px 0; }
+.intake-prompt-help button:hover, .intake-notebook button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.intake-context { margin-top: 17px; }
+.intake-context > summary { font-size: 12px; color: var(--coach-muted); padding-block: 11px; }
+.intake-context .coach-purpose { margin-bottom: 0; }
+.coach-intake-actions { margin-top: 12px; gap: 10px; }
+.coach-shell .coach-intake-actions .coach-button { font-size: 13px; min-height: 44px; padding-inline: 14px; }
+.intake-example-note { font-size: 11px; color: var(--coach-muted); margin-top: 11px; }
+.intake-notebook { display: flex; gap: 5px 12px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--coach-line); padding-top: 16px; margin-top: 22px; font-size: 11px; }
+.intake-notebook > span { color: var(--coach-muted); }
+.coach-shell .intake-board { padding: 22px; border-color: #45563a; background: linear-gradient(150deg, #1b241c, #101816 70%); }
+.intake-board-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.coach-shell .intake-board-heading h2 { font: 800 31px/1.1 var(--football-display); text-transform: uppercase; letter-spacing: .01em; margin-top: 5px; }
+.intake-board-status { border: 1px solid #485941; border-radius: 4px; padding: 5px 8px; color: #b2c0a8; font-size: 10px; white-space: nowrap; }
+.intake-board-status.has-positions { color: #ceff65; border-color: #647b45; background: #2d3c21; }
+.intake-board-hint { display: flex; align-items: center; gap: 7px; color: #b3c2a9; font-size: 12px; margin: 13px 0 17px; }
+.intake-board .football-stage { padding: 10px 11px; }
+.intake-board .football-stage-hud { padding: 7px 1px 12px; }
+.intake-board .football-stage-legend { padding-top: 12px; }
+.intake-board .player[data-suggested] .player-marker { opacity: .42; }
+.intake-board .player[data-suggested] .player-marker > circle { stroke-dasharray: .5 .5; }
+.intake-board .player:hover .player-marker, .intake-board .player:focus-visible .player-marker { opacity: 1; }
+.intake-board .player:focus-visible { outline: none; }
+.intake-board .player:focus-visible .player-marker > circle { stroke: #fff; stroke-width: .45; }
+.intake-board-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 18px; font-size: 10px; color: #a9b4a2; }
+.intake-board-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #ceff65; margin-right: 6px; }
+.intake-board-legend > span:nth-child(2) i { opacity: .4; }
+.intake-board-legend button { margin-left: auto; color: #d0dfbe; text-decoration: underline; text-underline-offset: 3px; }
+.intake-board button:disabled { opacity: .4; }
+.intake-board-possession { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 15px; margin-bottom: 16px; }
+.intake-board-possession > label { color: #d8e4cc; font-size: 12px; }
+.coach-shell .intake-board select { width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px; font-size: 12px; background: #101914; border-color: #45573c; }
+.intake-board-lineup { margin-top: 14px; }
+.intake-board-lineup > summary { font-size: 12px; }
+.intake-board-lineup > summary span { color: #91a087; font-size: 10px; margin-left: auto; padding-left: 8px; }
+.intake-board-lineup fieldset { border: 0; margin: 0; padding: 12px 0 2px; display: grid; gap: 12px; }
+.intake-board-lineup label { display: grid; gap: 5px; font-size: 11px; color: #b3c0aa; }
+.intake-board-player-fields { display: grid; grid-template-columns: 80px minmax(0, 1fr) 34px; align-items: end; gap: 10px; }
+.intake-board-remove { min-height: 38px; display: grid; place-items: center; color: #baa998; }
+.intake-board-add { display: flex; flex-wrap: wrap; gap: 12px; }
+.intake-board-add button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; color: #c2d9a8; font-size: 11px; }
+.intake-board-add button:last-child { color: #99b7dd; }
+.intake-board-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 15px; }
+.intake-board-footer p { color: #b0bea5; font-size: 10px; display: flex; align-items: center; gap: 5px; }
+.intake-board-footer button { display: flex; align-items: center; gap: 5px; color: #9aa88f; font-size: 10px; }
+.development-moment-quick-actions { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.development-moment-quick-actions .coach-button { min-height: 38px; font-size: 12px; padding: 8px 12px; }
+.development-moment-quick-actions .development-timestamp { font-size: 12px; }
+@media (max-width: 1120px) {
+  .coach-shell .coach-intake { grid-template-columns: minmax(0, 1fr); }
+  .workflow-steps button { gap: 9px; padding-inline: 15px; }
+  .workflow-next { align-items: flex-start; }
+  .workflow-next p { max-width: 49ch; }
+}
+@media (max-width: 735px) {
+  .coach-shell .coach-rail nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .workflow-nav-label { display: none; }
+  .coach-shell .coach-rail nav a { display: flex; justify-content: center; padding: 9px 6px; min-height: 43px; text-align: left; gap: 8px; }
+  .coach-shell .coach-rail nav .workflow-tool-link { min-height: 36px; font-size: 10px; color: #adbaaf; }
+  .coach-shell .coach-rail nav .workflow-tool-link svg { width: 14px; height: 14px; }
+  .coach-shell .coach-page-heading h1 { font-size: 43px; }
+  .workflow-guide { margin-bottom: 18px; }
+  .workflow-steps button { align-items: flex-start; gap: 8px; padding: 13px 11px; height: 100%; }
+  .workflow-step-number { width: 23px; height: 23px; font-size: 11px; }
+  .workflow-steps strong { font-size: 11px; line-height: 1.35; padding-top: 3px; }
+  .workflow-steps small { display: none; }
+  .workflow-next { flex-direction: column; gap: 13px; padding: 16px; }
+  .workflow-next .coach-button { width: 100%; }
+  .coach-shell .coach-intake-form { padding: 20px; }
+  .coach-shell .coach-intake-form h2 { font-size: 19px; }
+  .coach-shell .coach-intake-form textarea { font-size: 16px; min-height: 230px; padding: 13px; }
+  .coach-intake-actions { align-items: stretch; flex-direction: column; }
+  .coach-shell .intake-board { padding: 17px; }
+  .intake-board-possession { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .coach-shell .intake-board select { font-size: 16px; }
+  .development-moment-quick-actions { width: 100%; justify-content: space-between; }
+}
+@media print { .workflow-guide, .workflow-training-hint { display: none; } }
+
+/* Kiro frontend refresh: one navigation system, pitch above the fold. */
+.coach-shell .coach-content { padding-top: 18px; }
+.coach-shell .coach-page-heading { margin-bottom: 14px; }
+.coach-shell .coach-page-heading h1 { font-size: clamp(32px, 3.3vw, 46px); }
+.coach-shell .coach-page-heading > div::before { max-height: 44px; }
+.workflow-guide { margin-bottom: 14px; }
+.football-nav-number.is-ready { color: var(--coach-accent); display: inline-flex; align-items: center; }
+.coach-shell .coach-intake { grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); gap: 16px; }
+.coach-shell .coach-intake-form { padding: 22px; }
+.coach-shell .coach-intake-form textarea { min-height: 150px; }
+.coach-shell .intake-board { padding: 16px 18px; }
+@media (max-width: 1100px) { .coach-shell .coach-intake { grid-template-columns: minmax(0, 1fr); } }

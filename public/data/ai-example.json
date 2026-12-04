@@ -1,0 +1,811 @@
+{
+  "prompt": "We play a 4-3-3. Our left-footed right winger, number 7, receives just outside the right corner of the penalty area and often cuts inside immediately. The opposing left back blocks the inside route, and their holding midfielder is moving over to double-team him. Number 9 attacks the near post, number 11 waits at the far post, and our right back, number 2, can overlap. I want to train number 7 to scan for support first: compare an early cross, using the overlap, and combining with a midfielder, while keeping a sensible cut-inside option.",
+  "session": {
+    "title": "Three choices for number 7 on the right wing",
+    "brief": "A local right-wing situation in a 4-3-3: number 7 receives outside the right corner of the box, facing a left back blocking the inside route and a holding midfielder preparing to double-team. Compare an early cross, a right-back overlap, and a midfield combination before cutting inside. Defensive programs cover the inside route, both posts, the overlap and the half-space.",
+    "facts": [
+      "The home team plays a 4-3-3. Number 7 is a left-footed right winger outside the right corner of the box and often wants to cut inside after receiving.",
+      "The opposing left back blocks the inside route, while the holding midfielder prepares to double-team.",
+      "Number 9 attacks the near post, number 11 is at the far post, and right back number 2 can overlap.",
+      "The training goal is for number 7 to scan for support first, comparing an early cross, the overlap and a midfield combination while retaining a sensible cut-inside option.",
+      "The match minute and score were not provided."
+    ],
+    "assumptions": [
+      "Exact coordinates, player identifiers and starting positions are AI assumptions. Positions beyond the description of number 7 are approximate reconstructions.",
+      "The away team is assumed to use a 4-2-3-1: 105 is the left back, 106 and 108 are holding midfielders, 107 and 111 are wide players, and 110 is the attacking midfielder.",
+      "All initial vx/vy values are zero because the coach did not provide live speeds or movement directions.",
+      "Number 9 starts near the near post at (94, 36.5), number 11 at the far post at (93, 31), and number 2 begins the overlap at (72, 57).",
+      "Number 7 receives near (86.5, 51.5), with the ball at (87.0, 51.8).",
+      "The exact spacing and cover angles of the away back line and holding midfielders are assumptions."
+    ],
+    "limitations": [
+      "This is an AI-generated hypothetical scenario, not real match data or a calibrated prediction.",
+      "The engine models short ground-ball sequences. Crosses, long passes, aerial contests, second balls and goalkeeper advances are not fully modeled.",
+      "There are no calibrated success rates, xG values or player ability parameters. Footedness, technique, physical contests and fouls remain descriptive facts.",
+      "Offside is approximated at pass release; the full officiating process is not simulated.",
+      "The minute, score, fitness, weather and pitch conditions were not provided.",
+      "Defensive programs are coordination assumptions, not predictions of how a real team will necessarily behave."
+    ],
+    "objective": "chance",
+    "scene": {
+      "id": "home_rw_corner_433",
+      "title": "Number 7 on the right: three options under pressure",
+      "subtitle": "Local 4-3-3 training scenario · AI-assumed positions",
+      "description": "Number 7 receives outside the right corner of the box. Player 105 blocks the inside route and 106 prepares to double-team. Number 9 is at the near post, 11 at the far post, and 2 can overlap. Compare an early cross, a cross after the overlap, and a midfield combination before cutting inside.",
+      "source": "synthetic",
+      "sourceLabel": "AI-generated hypothetical scenario",
+      "players": [
+        {
+          "x": 5,
+          "y": 34,
+          "id": 1,
+          "number": 1,
+          "team": "home",
+          "role": "GK",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 72,
+          "y": 57,
+          "id": 2,
+          "number": 2,
+          "team": "home",
+          "role": "FB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 46,
+          "y": 26,
+          "id": 3,
+          "number": 3,
+          "team": "home",
+          "role": "CB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 46,
+          "y": 42,
+          "id": 4,
+          "number": 4,
+          "team": "home",
+          "role": "CB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 58,
+          "y": 14,
+          "id": 5,
+          "number": 5,
+          "team": "home",
+          "role": "FB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 68,
+          "y": 36,
+          "id": 6,
+          "number": 6,
+          "team": "home",
+          "role": "CM",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 86.5,
+          "y": 51.5,
+          "id": 7,
+          "number": 7,
+          "team": "home",
+          "role": "W",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 62,
+          "y": 30,
+          "id": 8,
+          "number": 8,
+          "team": "home",
+          "role": "CM",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 94,
+          "y": 36.5,
+          "id": 9,
+          "number": 9,
+          "team": "home",
+          "role": "ST",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 74,
+          "y": 50,
+          "id": 10,
+          "number": 10,
+          "team": "home",
+          "role": "CM",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 93,
+          "y": 31,
+          "id": 11,
+          "number": 11,
+          "team": "home",
+          "role": "W",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 103,
+          "y": 34,
+          "id": 101,
+          "number": 1,
+          "team": "away",
+          "role": "GK",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 93,
+          "y": 20,
+          "id": 102,
+          "number": 2,
+          "team": "away",
+          "role": "FB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 96,
+          "y": 38,
+          "id": 103,
+          "number": 3,
+          "team": "away",
+          "role": "CB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 96,
+          "y": 31,
+          "id": 104,
+          "number": 4,
+          "team": "away",
+          "role": "CB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 90,
+          "y": 48,
+          "id": 105,
+          "number": 5,
+          "team": "away",
+          "role": "FB",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 82,
+          "y": 46,
+          "id": 106,
+          "number": 6,
+          "team": "away",
+          "role": "CM",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 80,
+          "y": 56,
+          "id": 107,
+          "number": 7,
+          "team": "away",
+          "role": "W",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 84,
+          "y": 28,
+          "id": 108,
+          "number": 8,
+          "team": "away",
+          "role": "CM",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 55,
+          "y": 34,
+          "id": 109,
+          "number": 9,
+          "team": "away",
+          "role": "ST",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 75,
+          "y": 36,
+          "id": 110,
+          "number": 10,
+          "team": "away",
+          "role": "CM",
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "x": 80,
+          "y": 18,
+          "id": 111,
+          "number": 11,
+          "team": "away",
+          "role": "W",
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "ball": {
+        "x": 87,
+        "y": 51.8
+      },
+      "focusId": 7,
+      "minute": "Not provided",
+      "score": "Not provided",
+      "insight": "Read the spacing between 105 and 106. When 105 blocks the inside route, an outside overlap or a midfield return pass may be more accessible. Crosses must avoid 103 covering the near post. Wait to cut inside until 106 is occupied or an outside runner stretches the defense."
+    },
+    "plans": [
+      {
+        "id": "att_early_cross",
+        "title": "Early cross to the near post",
+        "summary": "Find number 9 at the near post before the double-team closes on number 7. Players 105 and 103 may disrupt the lane, so the plan carries interception risk.",
+        "steps": [
+          {
+            "id": "a1_7_hold",
+            "actorId": 7,
+            "kind": "hold",
+            "target": {
+              "x": 86.5,
+              "y": 51.5
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 1.4,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "a1_9_front_move",
+            "actorId": 9,
+            "kind": "move",
+            "target": {
+              "x": 95,
+              "y": 36.5
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 1.2,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "a1_11_back_move",
+            "actorId": 11,
+            "kind": "move",
+            "target": {
+              "x": 94,
+              "y": 31
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 1.3,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "a1_7_pass9",
+            "actorId": 7,
+            "kind": "pass",
+            "target": {
+              "x": 95,
+              "y": 36.5
+            },
+            "targetId": 9,
+            "start": 1.4,
+            "end": 2.4,
+            "after": "a1_9_front_move",
+            "condition": "always",
+            "radius": 1.5
+          },
+          {
+            "id": "a1_9_shoot",
+            "actorId": 9,
+            "kind": "shoot",
+            "target": {
+              "x": 105,
+              "y": 36.5
+            },
+            "targetId": null,
+            "start": 2.6,
+            "end": 3.4,
+            "after": "a1_7_pass9",
+            "condition": "always",
+            "radius": 0.5
+          }
+        ]
+      },
+      {
+        "id": "att_overlap",
+        "title": "Right-back overlap and cross",
+        "summary": "Number 7 protects the ball while number 2 overlaps, holding 105 inside before crossing from the outside. If 107 tracks quickly, the channel narrows; 9 and 11 need to preserve near- and far-post spacing.",
+        "steps": [
+          {
+            "id": "b1_2_move",
+            "actorId": 2,
+            "kind": "move",
+            "target": {
+              "x": 91.5,
+              "y": 58
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 2.8,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "b2_7_hold",
+            "actorId": 7,
+            "kind": "hold",
+            "target": {
+              "x": 86.5,
+              "y": 51.5
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 2.9,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "b3_9_move",
+            "actorId": 9,
+            "kind": "move",
+            "target": {
+              "x": 95,
+              "y": 36.5
+            },
+            "targetId": null,
+            "start": 0.5,
+            "end": 1.8,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "b4_11_move",
+            "actorId": 11,
+            "kind": "move",
+            "target": {
+              "x": 94,
+              "y": 31
+            },
+            "targetId": null,
+            "start": 0.5,
+            "end": 1.8,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "b5_7_pass2",
+            "actorId": 7,
+            "kind": "pass",
+            "target": {
+              "x": 91.5,
+              "y": 58
+            },
+            "targetId": 2,
+            "start": 3,
+            "end": 4,
+            "after": "b1_2_move",
+            "condition": "lane_open",
+            "radius": 1.5
+          },
+          {
+            "id": "b6_2_carry",
+            "actorId": 2,
+            "kind": "carry",
+            "target": {
+              "x": 98,
+              "y": 58
+            },
+            "targetId": null,
+            "start": 4.2,
+            "end": 5.4,
+            "after": "b5_7_pass2",
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "b7_2_pass9",
+            "actorId": 2,
+            "kind": "pass",
+            "target": {
+              "x": 95,
+              "y": 36.5
+            },
+            "targetId": 9,
+            "start": 5.6,
+            "end": 6.6,
+            "after": "b6_2_carry",
+            "condition": "always",
+            "radius": 1.8
+          },
+          {
+            "id": "b8_9_shoot",
+            "actorId": 9,
+            "kind": "shoot",
+            "target": {
+              "x": 105,
+              "y": 36.5
+            },
+            "targetId": null,
+            "start": 6.8,
+            "end": 7.6,
+            "after": "b7_2_pass9",
+            "condition": "always",
+            "radius": 0.5
+          }
+        ]
+      },
+      {
+        "id": "att_combine_cutin",
+        "title": "Midfield combination, then cut inside",
+        "summary": "Number 7 lays the ball back to 10, then moves into the space behind an advancing 106 to cut inside. If 106 holds position, that lane may stay blocked and a wide pass or another return pass would be needed.",
+        "steps": [
+          {
+            "id": "c1_7_pass10",
+            "actorId": 7,
+            "kind": "pass",
+            "target": {
+              "x": 74,
+              "y": 50
+            },
+            "targetId": 10,
+            "start": 0.8,
+            "end": 1.8,
+            "after": null,
+            "condition": "lane_open",
+            "radius": 1.5
+          },
+          {
+            "id": "c2_10_hold",
+            "actorId": 10,
+            "kind": "hold",
+            "target": {
+              "x": 74,
+              "y": 50
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 3,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "c3_7_move_inside",
+            "actorId": 7,
+            "kind": "move",
+            "target": {
+              "x": 83,
+              "y": 49
+            },
+            "targetId": null,
+            "start": 1.9,
+            "end": 3,
+            "after": "c1_7_pass10",
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "c4_10_pass7",
+            "actorId": 10,
+            "kind": "pass",
+            "target": {
+              "x": 83,
+              "y": 49
+            },
+            "targetId": 7,
+            "start": 3.1,
+            "end": 4,
+            "after": "c3_7_move_inside",
+            "condition": "lane_open",
+            "radius": 1.2
+          },
+          {
+            "id": "c5_7_carry",
+            "actorId": 7,
+            "kind": "carry",
+            "target": {
+              "x": 91,
+              "y": 44
+            },
+            "targetId": null,
+            "start": 4.2,
+            "end": 5.6,
+            "after": "c4_10_pass7",
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "c6_7_shoot",
+            "actorId": 7,
+            "kind": "shoot",
+            "target": {
+              "x": 105,
+              "y": 34
+            },
+            "targetId": null,
+            "start": 5.8,
+            "end": 6.6,
+            "after": "c5_7_carry",
+            "condition": "always",
+            "radius": 0.5
+          }
+        ]
+      }
+    ],
+    "opponents": [
+      {
+        "id": "def_left_double",
+        "title": "Block inside, then double-team",
+        "summary": "Player 105 follows 7 from the inside while 106 occupies the half-space before closing down based on distance. The priority is to force 7 outside without rushing into a tackle.",
+        "steps": [
+          {
+            "id": "d1_105_mark7",
+            "actorId": 105,
+            "kind": "mark",
+            "target": {
+              "x": 90,
+              "y": 48
+            },
+            "targetId": 7,
+            "start": 0,
+            "end": 6,
+            "after": null,
+            "condition": "always",
+            "radius": 2
+          },
+          {
+            "id": "d2_106_move",
+            "actorId": 106,
+            "kind": "move",
+            "target": {
+              "x": 83,
+              "y": 47
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 2,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "d3_106_hold",
+            "actorId": 106,
+            "kind": "hold",
+            "target": {
+              "x": 83,
+              "y": 47
+            },
+            "targetId": null,
+            "start": 2.1,
+            "end": 3,
+            "after": "d2_106_move",
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "d4_106_press",
+            "actorId": 106,
+            "kind": "press",
+            "target": {
+              "x": 86.5,
+              "y": 51.5
+            },
+            "targetId": null,
+            "start": 3.1,
+            "end": 6,
+            "after": "d3_106_hold",
+            "condition": "opponent_near",
+            "radius": 7
+          }
+        ]
+      },
+      {
+        "id": "def_box_cover",
+        "title": "Center backs protect both posts",
+        "summary": "Player 103 marks 9 at the near post, 104 marks 11 at the far post, and 102 drops to cover the far-post second ball. Maintain layers in the box to resist a single cross.",
+        "steps": [
+          {
+            "id": "e1_103_mark9",
+            "actorId": 103,
+            "kind": "mark",
+            "target": {
+              "x": 96,
+              "y": 38
+            },
+            "targetId": 9,
+            "start": 0,
+            "end": 6,
+            "after": null,
+            "condition": "always",
+            "radius": 2.5
+          },
+          {
+            "id": "e2_104_mark11",
+            "actorId": 104,
+            "kind": "mark",
+            "target": {
+              "x": 96,
+              "y": 31
+            },
+            "targetId": 11,
+            "start": 0,
+            "end": 6,
+            "after": null,
+            "condition": "always",
+            "radius": 2.5
+          },
+          {
+            "id": "e3_102_move",
+            "actorId": 102,
+            "kind": "move",
+            "target": {
+              "x": 94,
+              "y": 24
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 1.5,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "e4_102_hold",
+            "actorId": 102,
+            "kind": "hold",
+            "target": {
+              "x": 94,
+              "y": 24
+            },
+            "targetId": null,
+            "start": 1.6,
+            "end": 6,
+            "after": "e3_102_move",
+            "condition": "always",
+            "radius": 0.5
+          }
+        ]
+      },
+      {
+        "id": "def_flank_cover",
+        "title": "Cover the overlap and half-space",
+        "summary": "Player 107 tracks the overlap by 2, 108 covers the return pass and half-space around 10, and 111 retains width on the far side. Balance coverage between the overlap and midfield combination.",
+        "steps": [
+          {
+            "id": "f1_107_mark2",
+            "actorId": 107,
+            "kind": "mark",
+            "target": {
+              "x": 84,
+              "y": 56
+            },
+            "targetId": 2,
+            "start": 0,
+            "end": 6,
+            "after": null,
+            "condition": "always",
+            "radius": 2.5
+          },
+          {
+            "id": "f2_108_move",
+            "actorId": 108,
+            "kind": "move",
+            "target": {
+              "x": 84,
+              "y": 40
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 2,
+            "after": null,
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "f3_108_hold",
+            "actorId": 108,
+            "kind": "hold",
+            "target": {
+              "x": 84,
+              "y": 40
+            },
+            "targetId": null,
+            "start": 2.1,
+            "end": 3,
+            "after": "f2_108_move",
+            "condition": "always",
+            "radius": 0.5
+          },
+          {
+            "id": "f4_108_mark10",
+            "actorId": 108,
+            "kind": "mark",
+            "target": {
+              "x": 80,
+              "y": 44
+            },
+            "targetId": 10,
+            "start": 3.1,
+            "end": 6,
+            "after": "f3_108_hold",
+            "condition": "opponent_near",
+            "radius": 8
+          },
+          {
+            "id": "f5_111_hold",
+            "actorId": 111,
+            "kind": "hold",
+            "target": {
+              "x": 80,
+              "y": 18
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 6,
+            "after": null,
+            "condition": "always",
+            "radius": 1
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "provider": "DeepSeek API",
+    "model": "deepseek-flash",
+    "generatedAt": "2026-11-16T21:40:07.530Z",
+    "elapsedMs": 74530,
+    "requestId": "74f08050-cde6-42f6-9580-0dbeaf204a6d",
+    "usage": {
+      "inputTokens": 2670,
+      "outputTokens": 15161,
+      "cachedInputTokens": 2432,
+      "reasoningTokens": 11276,
+      "requests": 1
+    }
+  },
+  "savedExample": true,
+  "translatedFrom": "docs/evidence/deepseek-right-wing-generation.json"
+}

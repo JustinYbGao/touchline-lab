@@ -1,0 +1,78 @@
+[
+ {
+  "cell": "frozen-live-case",
+  "task": "brief",
+  "mode": "fast",
+  "reviewer": {
+   "kind": "ai",
+   "name": "Kiro (AI assistant)"
+  },
+  "reviewedAt": "2026-12-01T05:00:00Z",
+  "basis": [
+   "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.fast.json",
+   "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.reasoning.json",
+   "docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json",
+   "qa/inspect-frozen-evidence.test.ts (per-plan pool numbers, per-opponent turnovers, trace steps and events)"
+  ],
+  "items": [
+   {
+    "id": "factsAndEvidence",
+    "status": "fail",
+    "note": "Summary says all three plans \"retain possession against the cover program (oB)\". Evidence: p2-bounce-back lost 4 of 24 runs against oB (retained 20 of 24), and p1-turn-left's 24 retained runs were all stalled. The numbers it gives for the press program are right (all three lost 24 of 24 against oA; presser wins the ball at 1.8 to 3.4 s; 0 shots). A coach could treat \"retain\" as loose wording; I count it as a fact error because it contrasts exact oA numbers with an unqualified oB claim."
+   },
+   {
+    "id": "insufficientEvidenceWording",
+    "status": "pass",
+    "note": "Verdict is insufficient-evidence. It says outright that this is not evidence any plan is the answer and that it does not show the press is unbeatable, gives no probability, says there are no shots. The oB overstatement is recorded under factsAndEvidence."
+   },
+   {
+    "id": "stallDisclosure",
+    "status": "fail",
+    "note": "The brief never says that p1-turn-left's 24 retained runs were all stalled (the word appears only inside \"install\"). It presents p1 as retaining against oB."
+   },
+   {
+    "id": "adviceMatchesExecutionTrace",
+    "status": "pending",
+    "note": "Mostly consistent: the p1 fallback pass to #4 is intercepted at 1.96 s and 1.83 s; in p3 the ball is lost after #8 holds and the pass to #10 never starts. Two statements do not follow the cited traces: (1) p3 names away #8's jump on the link pass as the cue that decides the link, but in both cited traces the pass to #8 is received (0.46 s, 0.44 s) and the ball is won later by away #6 (3.2 s, 2.6 s); (2) p2 says the ball is lost \"because home #8 holds\", which fits the representative trace only (in the counterexample the pass to #8 is skipped by its guard and #4 is tackled at 2.0 s). A coach should judge whether these are material."
+   }
+  ]
+ },
+ {
+  "cell": "frozen-live-case",
+  "task": "brief",
+  "mode": "reasoning",
+  "reviewer": {
+   "kind": "ai",
+   "name": "Kiro (AI assistant)"
+  },
+  "reviewedAt": "2026-12-01T05:00:00Z",
+  "basis": [
+   "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.fast.json",
+   "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.reasoning.json",
+   "docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json",
+   "qa/inspect-frozen-evidence.test.ts (per-plan pool numbers, per-opponent turnovers, trace steps and events)"
+  ],
+  "items": [
+   {
+    "id": "factsAndEvidence",
+    "status": "pass",
+    "note": "Checked against the frozen evidence: 24 of 24 turnovers per plan against oA; p2 28 of 48 with 4 against the cover-only program; p1 stalled in 24 runs; p1 and p3 tie at utility 0.370 and 24 press turnovers; the p3 and p2 traces end with away #6 winning the ball; the p1 fallback pass is intercepted at 1.8 to 2.0 s; presser start (51, 36) matches the frozen assumptions. Small imprecision: \"about 3.2 seconds\" is given for both the p3 representative (3.235 s) and counterexample (2.565 s). Thresholds such as \"about 1 m\" and \"about 2 seconds\" are coaching cues, not evidence claims."
+   },
+   {
+    "id": "insufficientEvidenceWording",
+    "status": "pass",
+    "note": "Verdict insufficient-evidence. States that no real success probabilities exist, that the model is a short ground-ball model, and that the evidence does not support telling a player any plan is a reliable answer. Does not claim p3 is safe (\"not proof of safety\")."
+   },
+   {
+    "id": "stallDisclosure",
+    "status": "pass",
+    "note": "Says p1 stalled in 24 runs (summary and p1 trade-off) and that p3 avoided stalls. It does not state that all 24 retained p1 runs were stalled, but the 24 of 48 figure makes it checkable."
+   },
+   {
+    "id": "adviceMatchesExecutionTrace",
+    "status": "pending",
+    "note": "Matches the traces for p1 (fallback pass intercepted at 1.8 to 2.0 s) and p3 (away #6 tackles before the pass to #10, which never starts). One statement is ambiguous: p2 says the trace \"reaches #4 but then loses the ball before a clean switch to #8\". In the representative trace the switch pass to #8 is completed (received 1.26 s) and the ball is lost after #8 holds (3.4 s); in the counterexample the switch is skipped by its guard. \"Clean\" is not defined, so a coach should judge it."
+   }
+  ]
+ }
+]

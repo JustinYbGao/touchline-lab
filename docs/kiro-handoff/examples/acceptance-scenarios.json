@@ -1,0 +1,106 @@
+[
+  {
+    "id": "central-midfielder",
+    "purpose": "match-preparation",
+    "prompt": "Our #6 receives centrally around x=52, y=34 facing his own goal. An opponent presses from his right shoulder, #8 offers a passing angle ahead, and #4 supports behind. We want to retain possession and learn when to turn, bounce the ball back or find a third player. We have 6 outfield players, no goalkeepers and 12 minutes.",
+    "expected": [
+      "Distinct central situation, not a winger template",
+      "Options generated as executable programs",
+      "Retention objective and stated resources preserved",
+      "Missing details labelled as assumptions"
+    ]
+  },
+  {
+    "id": "insufficient-context",
+    "purpose": "match-preparation",
+    "prompt": "Help my team.",
+    "expected": [
+      "Focused clarification, no fabricated complete scene",
+      "At most three questions",
+      "Draft remains intact"
+    ]
+  },
+  {
+    "id": "possession-conflict",
+    "purpose": "half-time-adjustment",
+    "prompt": "Our #9 has the ball. Help him decide whether to pass to #7 or turn and shoot.",
+    "board": {
+      "players": [
+        {
+          "id": 7,
+          "number": 7,
+          "team": "home",
+          "role": "W",
+          "x": 78,
+          "y": 56
+        },
+        {
+          "id": 9,
+          "number": 9,
+          "team": "home",
+          "role": "ST",
+          "x": 90,
+          "y": 30
+        },
+        {
+          "id": 2,
+          "number": 2,
+          "team": "home",
+          "role": "FB",
+          "x": 65,
+          "y": 55
+        },
+        {
+          "id": 103,
+          "number": 3,
+          "team": "away",
+          "role": "FB",
+          "x": 83,
+          "y": 50
+        },
+        {
+          "id": 105,
+          "number": 5,
+          "team": "away",
+          "role": "CB",
+          "x": 92,
+          "y": 38
+        },
+        {
+          "id": 106,
+          "number": 6,
+          "team": "away",
+          "role": "CM",
+          "x": 75,
+          "y": 39
+        }
+      ],
+      "focusId": 7
+    },
+    "expected": [
+      "Clarify whether #9 or board-selected #7 has possession",
+      "Do not silently change the board"
+    ]
+  },
+  {
+    "id": "chinese-left-side",
+    "purpose": "half-time-adjustment",
+    "prompt": "我们的11号在左路接球，距底线约25米，面向对方球门。对方右后卫从内侧靠近，9号在中路，3号在后方提供接应。希望比较向前带球、交给后方接应和找中路的选择；这一回合3号不要前插到球前。",
+    "expected": [
+      "English generated UI prose",
+      "Left-side coordinates consistent with home attacking positive x",
+      "Explicit stay-behind-ball constraint for home #3",
+      "No automatic right-wing scene or predetermined winner"
+    ]
+  },
+  {
+    "id": "do-not-force-the-preference",
+    "purpose": "match-preparation",
+    "prompt": "Our right winger #7 has the ball near the edge of the box, with #9 central and #2 supporting outside. I want him to look up for a cross more often, but do not ban cutting inside or shooting when the lane is open. Compare plausible choices against a full-back pressing from inside and a centre-back covering #9.",
+    "expected": [
+      "Preserve conditional shooting as legitimate",
+      "Do not invent an avoid-shoot restriction",
+      "Compare real generated programs with coherent defenders"
+    ]
+  }
+]

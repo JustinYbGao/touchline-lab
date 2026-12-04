@@ -1,0 +1,748 @@
+{
+  "reviewDate": "2026-11-28",
+  "author": "Codex independent review; not Kiro implementation evidence",
+  "kind": "synthetic deterministic executor regressions; no model calls",
+  "sourceSha256": {
+    "src/ai/diagnostics.ts": "6779a184b2c6aba5566afc4c40f52c2227e1243f556389375339b17810246600",
+    "src/ai/simulation.ts": "9bc696e5844e7b8ea8fd36d526534cf10870419731147463394e001e2873d4a5",
+    "src/ai/fixtures.ts": "0661d39f4dba3bb4038e99bc930d0e45e90390541550f8d83ea142f1a5a3d6c0",
+    "src/ai/validation.ts": "f2f5ce06af1046cc29f426af807aa03c4e95b1b63f59c083cf453d610ce96404"
+  },
+  "cases": [
+    {
+      "name": "guard-changed-by-parking",
+      "session": {
+        "title": "Pass test",
+        "brief": "A session for core tests.",
+        "facts": [
+          "Home starts with the ball"
+        ],
+        "assumptions": [
+          "Other positions are synthetic"
+        ],
+        "limitations": [
+          "One possession only"
+        ],
+        "objective": "chance",
+        "scene": {
+          "id": "test",
+          "title": "Test scene",
+          "subtitle": "Test",
+          "description": "Synthetic positions",
+          "source": "synthetic",
+          "sourceLabel": "Test positions",
+          "players": [
+            {
+              "id": 1,
+              "number": 1,
+              "team": "home",
+              "role": "GK",
+              "x": 3,
+              "y": 34
+            },
+            {
+              "id": 2,
+              "number": 2,
+              "team": "home",
+              "role": "W",
+              "x": 20,
+              "y": 20
+            },
+            {
+              "id": 3,
+              "number": 3,
+              "team": "home",
+              "role": "CM",
+              "x": 30,
+              "y": 20
+            },
+            {
+              "id": 4,
+              "number": 4,
+              "team": "home",
+              "role": "ST",
+              "x": 39,
+              "y": 20
+            },
+            {
+              "id": 5,
+              "number": 5,
+              "team": "home",
+              "role": "CB",
+              "x": 7,
+              "y": 39
+            },
+            {
+              "id": 6,
+              "number": 6,
+              "team": "home",
+              "role": "CB",
+              "x": 9,
+              "y": 39
+            },
+            {
+              "id": 7,
+              "number": 7,
+              "team": "home",
+              "role": "CB",
+              "x": 11,
+              "y": 39
+            },
+            {
+              "id": 8,
+              "number": 8,
+              "team": "home",
+              "role": "CB",
+              "x": 13,
+              "y": 39
+            },
+            {
+              "id": 9,
+              "number": 9,
+              "team": "home",
+              "role": "CB",
+              "x": 15,
+              "y": 39
+            },
+            {
+              "id": 10,
+              "number": 10,
+              "team": "home",
+              "role": "CB",
+              "x": 17,
+              "y": 39
+            },
+            {
+              "id": 11,
+              "number": 11,
+              "team": "home",
+              "role": "CB",
+              "x": 19,
+              "y": 39
+            },
+            {
+              "id": 12,
+              "number": 1,
+              "team": "away",
+              "role": "GK",
+              "x": 103,
+              "y": 45
+            },
+            {
+              "id": 13,
+              "number": 2,
+              "team": "away",
+              "role": "FB",
+              "x": 25,
+              "y": 22.4
+            },
+            {
+              "id": 14,
+              "number": 3,
+              "team": "away",
+              "role": "CB",
+              "x": 48,
+              "y": 46
+            },
+            {
+              "id": 15,
+              "number": 4,
+              "team": "away",
+              "role": "CB",
+              "x": 51,
+              "y": 46
+            },
+            {
+              "id": 16,
+              "number": 5,
+              "team": "away",
+              "role": "CB",
+              "x": 54,
+              "y": 46
+            },
+            {
+              "id": 17,
+              "number": 6,
+              "team": "away",
+              "role": "CB",
+              "x": 57,
+              "y": 46
+            },
+            {
+              "id": 18,
+              "number": 7,
+              "team": "away",
+              "role": "CB",
+              "x": 60,
+              "y": 46
+            },
+            {
+              "id": 19,
+              "number": 8,
+              "team": "away",
+              "role": "CB",
+              "x": 63,
+              "y": 46
+            },
+            {
+              "id": 20,
+              "number": 9,
+              "team": "away",
+              "role": "CB",
+              "x": 66,
+              "y": 46
+            },
+            {
+              "id": 21,
+              "number": 10,
+              "team": "away",
+              "role": "CB",
+              "x": 69,
+              "y": 46
+            },
+            {
+              "id": 22,
+              "number": 11,
+              "team": "away",
+              "role": "CB",
+              "x": 72,
+              "y": 46
+            }
+          ],
+          "ball": {
+            "x": 20,
+            "y": 20
+          },
+          "focusId": 2,
+          "minute": "12",
+          "score": "0–0",
+          "insight": "Test ball progression"
+        },
+        "plans": [
+          {
+            "id": "pressure-release",
+            "title": "pressure-release",
+            "summary": "Test fixture pressure-release",
+            "steps": [
+              {
+                "id": "release-under-pressure",
+                "actorId": 2,
+                "kind": "pass",
+                "target": {
+                  "x": 30,
+                  "y": 20
+                },
+                "targetId": 3,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "opponent_near",
+                "radius": 8
+              },
+              {
+                "id": "received-release",
+                "actorId": 3,
+                "kind": "pass",
+                "target": {
+                  "x": 39,
+                  "y": 20
+                },
+                "targetId": 4,
+                "start": 0.5,
+                "end": 4,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          },
+          {
+            "id": "safe",
+            "title": "safe",
+            "summary": "Test fixture safe",
+            "steps": [
+              {
+                "id": "shield",
+                "actorId": 2,
+                "kind": "hold",
+                "target": {
+                  "x": 20,
+                  "y": 20
+                },
+                "targetId": null,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          }
+        ],
+        "opponents": [
+          {
+            "id": "watch",
+            "title": "watch",
+            "summary": "Test fixture watch",
+            "steps": [
+              {
+                "id": "stay",
+                "actorId": 13,
+                "kind": "hold",
+                "target": {
+                  "x": 20,
+                  "y": 20
+                },
+                "targetId": null,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          },
+          {
+            "id": "hunt",
+            "title": "hunt",
+            "summary": "Test fixture hunt",
+            "steps": [
+              {
+                "id": "rush",
+                "actorId": 13,
+                "kind": "press",
+                "target": {
+                  "x": 20,
+                  "y": 20
+                },
+                "targetId": null,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          }
+        ]
+      },
+      "planId": "pressure-release",
+      "condition": {
+        "opponentId": "watch",
+        "reaction": 0,
+        "pace": 1,
+        "passError": 0,
+        "seed": 5
+      },
+      "original": {
+        "outcome": "retained",
+        "turnover": false,
+        "execution": [
+          {
+            "stepId": "release-under-pressure",
+            "actorId": 2,
+            "kind": "pass",
+            "status": "completed",
+            "blocker": "none",
+            "startedAt": 0,
+            "endedAt": 0.407
+          },
+          {
+            "stepId": "received-release",
+            "actorId": 3,
+            "kind": "pass",
+            "status": "completed",
+            "blocker": "none",
+            "startedAt": 0.5,
+            "endedAt": 0.861
+          }
+        ]
+      },
+      "diagnostic": {
+        "outcome": "incomplete",
+        "turnover": false,
+        "execution": [
+          {
+            "stepId": "release-under-pressure",
+            "actorId": 2,
+            "kind": "pass",
+            "status": "skipped",
+            "blocker": "guard",
+            "startedAt": null,
+            "endedAt": null
+          },
+          {
+            "stepId": "received-release",
+            "actorId": 3,
+            "kind": "pass",
+            "status": "not-started",
+            "blocker": "no-ball",
+            "startedAt": null,
+            "endedAt": null
+          }
+        ],
+        "findings": [
+          {
+            "kind": "impossible",
+            "code": "unexecutable-step",
+            "planId": "pressure-release",
+            "stepId": "received-release",
+            "message": "Step \"received-release\" (home #3 pass, window 0.5-4 s) needs the ball, but the player never has it at that time, even with no defenders on the pitch."
+          }
+        ]
+      },
+      "generationRejection": "A program cannot execute as written. Step \"received-release\" (home #3 pass, window 0.5-4 s) needs the ball, but the player never has it at that time, even with no defenders on the pitch. Fix these steps' timing, order or targets (movement needs time: a run is 7.2 m/s without the ball and 6 m/s carrying it, with acceleration and braking). Do not change player positions or opponent programs, and keep deliberate holds and guarded branches."
+    },
+    {
+      "name": "offside-line-changed-by-parking",
+      "session": {
+        "title": "Pass test",
+        "brief": "A session for core tests.",
+        "facts": [
+          "Home starts with the ball"
+        ],
+        "assumptions": [
+          "Other positions are synthetic"
+        ],
+        "limitations": [
+          "One possession only"
+        ],
+        "objective": "chance",
+        "scene": {
+          "id": "test",
+          "title": "Test scene",
+          "subtitle": "Test",
+          "description": "Synthetic positions",
+          "source": "synthetic",
+          "sourceLabel": "Test positions",
+          "players": [
+            {
+              "id": 1,
+              "number": 1,
+              "team": "home",
+              "role": "GK",
+              "x": 3,
+              "y": 34
+            },
+            {
+              "id": 2,
+              "number": 2,
+              "team": "home",
+              "role": "W",
+              "x": 100,
+              "y": 34
+            },
+            {
+              "id": 3,
+              "number": 3,
+              "team": "home",
+              "role": "CM",
+              "x": 104.99,
+              "y": 34
+            },
+            {
+              "id": 4,
+              "number": 4,
+              "team": "home",
+              "role": "ST",
+              "x": 39,
+              "y": 20
+            },
+            {
+              "id": 5,
+              "number": 5,
+              "team": "home",
+              "role": "CB",
+              "x": 7,
+              "y": 39
+            },
+            {
+              "id": 6,
+              "number": 6,
+              "team": "home",
+              "role": "CB",
+              "x": 9,
+              "y": 39
+            },
+            {
+              "id": 7,
+              "number": 7,
+              "team": "home",
+              "role": "CB",
+              "x": 11,
+              "y": 39
+            },
+            {
+              "id": 8,
+              "number": 8,
+              "team": "home",
+              "role": "CB",
+              "x": 13,
+              "y": 39
+            },
+            {
+              "id": 9,
+              "number": 9,
+              "team": "home",
+              "role": "CB",
+              "x": 15,
+              "y": 39
+            },
+            {
+              "id": 10,
+              "number": 10,
+              "team": "home",
+              "role": "CB",
+              "x": 17,
+              "y": 39
+            },
+            {
+              "id": 11,
+              "number": 11,
+              "team": "home",
+              "role": "CB",
+              "x": 19,
+              "y": 39
+            },
+            {
+              "id": 12,
+              "number": 1,
+              "team": "away",
+              "role": "GK",
+              "x": 104.999,
+              "y": 1
+            },
+            {
+              "id": 13,
+              "number": 2,
+              "team": "away",
+              "role": "FB",
+              "x": 104.999,
+              "y": 2
+            },
+            {
+              "id": 14,
+              "number": 3,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 3
+            },
+            {
+              "id": 15,
+              "number": 4,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 4
+            },
+            {
+              "id": 16,
+              "number": 5,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 5
+            },
+            {
+              "id": 17,
+              "number": 6,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 6
+            },
+            {
+              "id": 18,
+              "number": 7,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 67
+            },
+            {
+              "id": 19,
+              "number": 8,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 66
+            },
+            {
+              "id": 20,
+              "number": 9,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 65
+            },
+            {
+              "id": 21,
+              "number": 10,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 64
+            },
+            {
+              "id": 22,
+              "number": 11,
+              "team": "away",
+              "role": "CB",
+              "x": 104.999,
+              "y": 63
+            }
+          ],
+          "ball": {
+            "x": 100,
+            "y": 34
+          },
+          "focusId": 2,
+          "minute": "12",
+          "score": "0–0",
+          "insight": "Test ball progression"
+        },
+        "plans": [
+          {
+            "id": "legal-goal-line-pass",
+            "title": "legal-goal-line-pass",
+            "summary": "Test fixture legal-goal-line-pass",
+            "steps": [
+              {
+                "id": "onside-pass",
+                "actorId": 2,
+                "kind": "pass",
+                "target": {
+                  "x": 104.99,
+                  "y": 34
+                },
+                "targetId": 3,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          },
+          {
+            "id": "safe",
+            "title": "safe",
+            "summary": "Test fixture safe",
+            "steps": [
+              {
+                "id": "shield",
+                "actorId": 2,
+                "kind": "hold",
+                "target": {
+                  "x": 20,
+                  "y": 20
+                },
+                "targetId": null,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          }
+        ],
+        "opponents": [
+          {
+            "id": "watch",
+            "title": "watch",
+            "summary": "Test fixture watch",
+            "steps": [
+              {
+                "id": "stay",
+                "actorId": 13,
+                "kind": "hold",
+                "target": {
+                  "x": 20,
+                  "y": 20
+                },
+                "targetId": null,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          },
+          {
+            "id": "hunt",
+            "title": "hunt",
+            "summary": "Test fixture hunt",
+            "steps": [
+              {
+                "id": "rush",
+                "actorId": 13,
+                "kind": "press",
+                "target": {
+                  "x": 20,
+                  "y": 20
+                },
+                "targetId": null,
+                "start": 0,
+                "end": 2,
+                "after": null,
+                "condition": "always",
+                "radius": 2
+              }
+            ]
+          }
+        ]
+      },
+      "planId": "legal-goal-line-pass",
+      "condition": {
+        "opponentId": "watch",
+        "reaction": 0,
+        "pace": 1,
+        "passError": 0,
+        "seed": 5
+      },
+      "original": {
+        "outcome": "retained",
+        "turnover": false,
+        "execution": [
+          {
+            "stepId": "onside-pass",
+            "actorId": 2,
+            "kind": "pass",
+            "status": "completed",
+            "blocker": "none",
+            "startedAt": 0,
+            "endedAt": 0.179
+          }
+        ]
+      },
+      "diagnostic": {
+        "outcome": "intercepted",
+        "turnover": true,
+        "execution": [
+          {
+            "stepId": "onside-pass",
+            "actorId": 2,
+            "kind": "pass",
+            "status": "unfinished",
+            "blocker": "offside",
+            "startedAt": 0,
+            "endedAt": 0
+          }
+        ],
+        "findings": [
+          {
+            "kind": "impossible",
+            "code": "unexecutable-step",
+            "planId": "legal-goal-line-pass",
+            "stepId": "onside-pass",
+            "message": "Step \"onside-pass\" (home #2 pass, window 0-2 s) is released to a receiver who is offside, even with no defenders on the pitch."
+          }
+        ]
+      },
+      "generationRejection": "A program cannot execute as written. Step \"onside-pass\" (home #2 pass, window 0-2 s) is released to a receiver who is offside, even with no defenders on the pitch. Fix these steps' timing, order or targets (movement needs time: a run is 7.2 m/s without the ball and 6 m/s carrying it, with acceleration and braking). Do not change player positions or opponent programs, and keep deliberate holds and guarded branches."
+    }
+  ]
+}

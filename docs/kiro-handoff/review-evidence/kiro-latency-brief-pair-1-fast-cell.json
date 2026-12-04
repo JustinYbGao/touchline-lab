@@ -1,0 +1,217 @@
+{
+ "runId": "latency-brief-pair-1",
+ "cell": "frozen-live-case",
+ "task": "brief",
+ "mode": "fast",
+ "order": 1,
+ "expected": "artifact",
+ "status": "delivered",
+ "qualityRules": "v2-supported-candidate (written 2026-11-30 after latency-intake-pair-1, which ran v1)",
+ "startedAt": "2026-12-01T04:47:29.357Z",
+ "finishedAt": "2026-12-01T04:47:39.568Z",
+ "httpStatus": 200,
+ "requests": [
+  {
+   "sha256": "3f1939f4bf090074f8e54b91483e763f227bb40752e0858c18fb87021cc6828c",
+   "bytes": 42729,
+   "thinking": {
+    "type": "disabled"
+   }
+  }
+ ],
+ "attempts": [
+  {
+   "event": "model-attempt",
+   "at": "2026-12-01T04:47:39.568Z",
+   "task": "brief",
+   "attempt": 0,
+   "model": "deepseek-flash",
+   "mode": "fast",
+   "thinking": "disabled",
+   "outcome": "ok",
+   "providerMs": 10116,
+   "httpStatus": 200,
+   "finishReason": "stop",
+   "headersMs": 397,
+   "bodyMs": 9719,
+   "parsed": true,
+   "validated": true,
+   "receipt": "usage",
+   "validationMs": 0,
+   "inputTokens": 11299,
+   "outputTokens": 1294,
+   "reasoningTokens": 0
+  }
+ ],
+ "ledger": [
+  {
+   "index": 1,
+   "label": "frozen-live-case:brief:fast",
+   "state": "receipted",
+   "reserveTokens": 59113,
+   "chargedTokens": 12593,
+   "inputTokens": 11299,
+   "outputTokens": 1294
+  }
+ ],
+ "checks": {
+  "evidenceIdsAreReal": "pass",
+  "citedTracesMatchPlan": "pass",
+  "noFalseBestWhenEvidenceInsufficient": "pass"
+ },
+ "requiredChecks": [
+  "evidenceIdsAreReal",
+  "citedTracesMatchPlan",
+  "noFalseBestWhenEvidenceInsufficient"
+ ],
+ "quality": "pass",
+ "detail": {
+  "verdict": "insufficient-evidence",
+  "recommendations": 3
+ },
+ "summaryCell": {
+  "cell": "frozen-live-case",
+  "task": "brief",
+  "mode": "fast",
+  "order": 1,
+  "expected": "artifact",
+  "requestOk": true,
+  "delivered": true,
+  "checks": {
+   "evidenceIdsAreReal": "pass",
+   "citedTracesMatchPlan": "pass",
+   "noFalseBestWhenEvidenceInsufficient": "pass"
+  },
+  "requiredChecks": [
+   "evidenceIdsAreReal",
+   "citedTracesMatchPlan",
+   "noFalseBestWhenEvidenceInsufficient"
+  ],
+  "quality": "pass",
+  "totalMs": 10211,
+  "providerMs": [
+   10116
+  ],
+  "corrected": false,
+  "attempts": [
+   {
+    "mode": "fast",
+    "finishReason": "stop",
+    "outputTokens": 1294,
+    "reasoningTokens": 0,
+    "inputTokens": 11299
+   }
+  ],
+  "tokens": {
+   "input": 11299,
+   "output": 1294,
+   "reasoning": 0
+  },
+  "unreceiptedAttempts": 0,
+  "estimatedTokens": 0
+ },
+ "result": {
+  "brief": {
+   "headline": "Retention under right-shoulder pressure: no plan is clearly safe; test the cue that decides turn vs bounce",
+   "verdict": "insufficient-evidence",
+   "summary": "All three authored plans show the same split in this model: they retain possession against the cover program (oB) but lose the ball in every sampled run against the right-shoulder press with inside screen (oA). In the press program, the presser starts on home #6's right shoulder and arrives within roughly two to three seconds, so the first action (turn left, bounce to home #4, or link to home #8) is being closed down, and the following pass or hold is intercepted or tackled. Home #6's turn-and-pass branch to home #4 was consistently intercepted in the representative and counterexample traces, and the bounce and link plans lost the ball after the receiver held. That is not evidence that any of these plans is the answer to the coach's cue, and it is not evidence that the opponent's press is unbeatable — only that these authored versions of the sequence do not survive it well enough to instruct. There are no shots in any sample, so this says nothing about progression beyond retention. The honest brief is: do not give a fixed instruction from these candidates; instead use the practice time to train the recognition cue and re-run with a first touch/body-orientation branch that attacks the presser's approach side.",
+   "recommendations": [
+    {
+     "planId": "p1-turn-left",
+     "instruction": "Do not install this as a default 'turn away' rule yet. If used in practice, frame it only as: home #6 checks the presser's shoulder, takes a first touch that keeps the ball on the far side from the press, and only then looks for home #8 at feet. Treat the bounce back to home #4 as the bail-out, not the automatic next pass, because the presser's recovery run repeatedly reached that line.",
+     "when": [
+      "The presser commits and gets square or ahead of home #6, so there is space to turn into on the protected side",
+      "The lane to home #8 is genuinely open and home #8 has checked away from away #8 before receiving"
+     ],
+     "watchFor": [
+      "Presser arriving from the right shoulder within about two seconds, before the turn is complete",
+      "away #8 sitting on the line to home #8, forcing the bounce",
+      "Home #6 turning into the presser's approach side rather than away from it"
+     ],
+     "avoidWhen": [
+      "The presser is already level or ahead of home #6 with cover behind",
+      "Home #6 cannot get the ball onto the protected side with the first touch"
+     ],
+     "tradeoff": "Turning buys time and a forward-facing body shape but commits home #6 to a slower action under pressure; the bounce is safe on paper yet the presser's recovery reached it in the representative and counterexample runs.",
+     "fallbackPlanId": null,
+     "evidenceIds": [
+      "p1-turn-left:representative",
+      "p1-turn-left:counterexample"
+     ]
+    },
+    {
+     "planId": "p2-bounce-back",
+     "instruction": "Use the bounce only as a training constraint, not a match instruction. Rehearse home #6 to home #4 with home #6 immediately re-opening on the far side of the presser, and home #4 preparing the switch to home #8 first time. The current version loses the ball because home #8 holds after receiving instead of moving the ball on or protecting it.",
+     "when": [
+      "The presser commits hard and home #6 has no room to turn",
+      "Home #4 is available behind at a clear angle and can play first time"
+     ],
+     "watchFor": [
+      "The presser continuing his run to close the return pass to home #4",
+      "Home #8 receiving with away #8 on his back and no immediate next action"
+     ],
+     "avoidWhen": [
+      "The angle back to home #4 is blocked or home #4 needs a touch before the switch",
+      "Home #8 is static and marked when the switch arrives"
+     ],
+     "tradeoff": "The bounce is the lowest-risk first pass on paper but it is the slowest route and lets the away block reset; the current version shows the receiver being tackled after receiving.",
+     "fallbackPlanId": null,
+     "evidenceIds": [
+      "p2-bounce-back:representative",
+      "p2-bounce-back:counterexample"
+     ]
+    },
+    {
+     "planId": "p3-third-player",
+     "instruction": "Use this as the retention pattern to rehearse only if home #8's first touch and next action are pre-decided. Rehearse home #6 to home #8 at feet, then home #8 immediately releasing to home #10 as the third player rather than holding. Home #8 protecting the reception and away #8's jump are the cues that decide whether the link survives.",
+     "when": [
+      "Home #8 has checked away from away #8 and can receive facing forward",
+      "Home #10's lane is open and home #10 has moved to a supporting angle"
+     ],
+     "watchFor": [
+      "away #8 jumping the link pass as home #8 receives",
+      "Home #8 holding the ball with his back to the third-player lane"
+     ],
+     "avoidWhen": [
+      "Home #8 is already marked tightly and cannot receive facing forward",
+      "The lane to home #10 closes as the ball travels"
+     ],
+     "tradeoff": "Two central passes make progression possible but slow the ball and expose the receiver; the current version shows the ball lost after home #8 holds rather than releasing.",
+     "fallbackPlanId": null,
+     "evidenceIds": [
+      "p3-third-player:representative",
+      "p3-third-player:counterexample"
+     ]
+    }
+   ],
+   "questions": [
+    "What does home #6 typically do on his first touch under pressure — turn, protect, or play first time — and is that reliable enough to train?",
+    "Can you supply the actual positions of the away cover players around the presser, since only the presser's right-shoulder position was reported?",
+    "Does home #8 check away from his marker before receiving, or does he stand still, which changes whether the link pass is realistic?",
+    "Is home #4 comfortable playing the switch first time, since the bounce plan depends on it?",
+    "Would you accept a re-specified scene with home #6 turning to the presser's far side as the first action, so the cue can be tested rather than assumed?"
+   ]
+  },
+  "meta": {
+   "provider": "DeepSeek API",
+   "model": "deepseek-flash",
+   "generatedAt": "2026-12-01T04:47:39.568Z",
+   "elapsedMs": 10211,
+   "requestId": "277c38cc-45da-4f4d-8216-1e0394d47fed",
+   "usage": {
+    "inputTokens": 11299,
+    "outputTokens": 1294,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 0,
+    "requests": 1
+   },
+   "attempts": [
+    {
+     "mode": "fast",
+     "ms": 10116,
+     "finishReason": "stop"
+    }
+   ]
+  }
+ }
+}

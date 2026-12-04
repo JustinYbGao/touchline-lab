@@ -1,0 +1,230 @@
+{
+ "runId": "latency-brief-pair-1",
+ "cell": "frozen-live-case",
+ "task": "brief",
+ "mode": "reasoning",
+ "order": 0,
+ "expected": "artifact",
+ "status": "delivered",
+ "qualityRules": "v2-supported-candidate (written 2026-11-30 after latency-intake-pair-1, which ran v1)",
+ "startedAt": "2026-12-01T04:46:26.522Z",
+ "finishedAt": "2026-12-01T04:47:29.356Z",
+ "httpStatus": 200,
+ "requests": [
+  {
+   "sha256": "49168d4df4b14b6b64fafb403bc70f70594aa5b724e36f306d01e8aafb65e3f9",
+   "bytes": 42753,
+   "thinking": {
+    "type": "enabled"
+   }
+  }
+ ],
+ "attempts": [
+  {
+   "event": "model-attempt",
+   "at": "2026-12-01T04:47:29.356Z",
+   "task": "brief",
+   "attempt": 0,
+   "model": "deepseek-flash",
+   "mode": "reasoning",
+   "thinking": "enabled",
+   "effort": "low",
+   "outcome": "ok",
+   "providerMs": 62783,
+   "httpStatus": 200,
+   "finishReason": "stop",
+   "headersMs": 636,
+   "bodyMs": 62146,
+   "parsed": true,
+   "validated": true,
+   "receipt": "usage",
+   "validationMs": 0,
+   "inputTokens": 11324,
+   "outputTokens": 5918,
+   "reasoningTokens": 4496
+  }
+ ],
+ "ledger": [
+  {
+   "index": 0,
+   "label": "frozen-live-case:brief:reasoning",
+   "state": "receipted",
+   "reserveTokens": 59137,
+   "chargedTokens": 17242,
+   "inputTokens": 11324,
+   "outputTokens": 5918
+  }
+ ],
+ "checks": {
+  "evidenceIdsAreReal": "pass",
+  "citedTracesMatchPlan": "pass",
+  "noFalseBestWhenEvidenceInsufficient": "pass"
+ },
+ "requiredChecks": [
+  "evidenceIdsAreReal",
+  "citedTracesMatchPlan",
+  "noFalseBestWhenEvidenceInsufficient"
+ ],
+ "quality": "pass",
+ "detail": {
+  "verdict": "insufficient-evidence",
+  "recommendations": 3
+ },
+ "summaryCell": {
+  "cell": "frozen-live-case",
+  "task": "brief",
+  "mode": "reasoning",
+  "order": 0,
+  "expected": "artifact",
+  "requestOk": true,
+  "delivered": true,
+  "checks": {
+   "evidenceIdsAreReal": "pass",
+   "citedTracesMatchPlan": "pass",
+   "noFalseBestWhenEvidenceInsufficient": "pass"
+  },
+  "requiredChecks": [
+   "evidenceIdsAreReal",
+   "citedTracesMatchPlan",
+   "noFalseBestWhenEvidenceInsufficient"
+  ],
+  "quality": "pass",
+  "totalMs": 62834,
+  "providerMs": [
+   62783
+  ],
+  "corrected": false,
+  "attempts": [
+   {
+    "mode": "reasoning",
+    "finishReason": "stop",
+    "outputTokens": 5918,
+    "reasoningTokens": 4496,
+    "inputTokens": 11324
+   }
+  ],
+  "tokens": {
+   "input": 11324,
+   "output": 5918,
+   "reasoning": 4496
+  },
+  "unreceiptedAttempts": 0,
+  "estimatedTokens": 0
+ },
+ "result": {
+  "brief": {
+   "headline": "Right-shoulder press defeats all three authored retention choices in this synthetic scene",
+   "verdict": "insufficient-evidence",
+   "summary": "Coach observations: home #6 receives centrally around x=52, y=34 facing his own goal; an opponent presses from his right shoulder; home #8 offers an angle ahead and home #4 supports behind; the objective is retention and learning when to turn, bounce, or find a third player. The full 22-player board beyond those references is an assumption, including the away presser at x=51, y=36. In the supplied executor evidence, all three authored plans lost possession in every sampled run against the right-shoulder press program: 24 turnovers from 24 samples each for oA-press-screen. p1-turn-left and p3-third-player tie on heuristic utility and press turnovers; p1 also stalled in 24 runs. p2-bounce-back had the most turnovers overall, 28 from 48 runs, and four turnovers even against the cover-only program. No real success probabilities are available, and this is a short ground-ball model. The evidence does not support telling the player that any of these plans is a reliable retention answer under the stated press.",
+   "recommendations": [
+    {
+     "planId": "p2-bounce-back",
+     "instruction": "Do not coach the bounce to home #4 as the safe retention option when the right-shoulder press is live. Treat it only as a rehearsal for home #4's receiving angle and the next switch, because the trace reaches #4 but then loses the ball before a clean switch to #8.",
+     "when": [
+      "The coach is tempted to use the bounce-back as the low-risk first answer to the right-shoulder press.",
+      "The practice is reviewing home #4's body shape and whether home #4 can switch to home #8."
+     ],
+     "watchFor": [
+      "home #4 receiving with pressure arriving from behind or the side",
+      "the switch lane from home #4 to home #8 being closed by away #8 or by away #6 recovering",
+      "home #8 receiving with an opponent tight on the goal-side"
+     ],
+     "avoidWhen": [
+      "away #6 can press on time from home #6's right shoulder",
+      "home #4 is static or facing the wrong way",
+      "the pass from home #4 to home #8 crosses a defender within about 1 m of the line"
+     ],
+     "tradeoff": "The bounce can buy a moment and gives home #4 a touch, but it slows the attack, lets the away block reset, and in the evidence p2 had 28 turnovers from 48 runs, including four against the cover-only program.",
+     "fallbackPlanId": null,
+     "evidenceIds": [
+      "p2-bounce-back:representative",
+      "p2-bounce-back:counterexample",
+      "p2-bounce-back:worst"
+     ]
+    },
+    {
+     "planId": "p3-third-player",
+     "instruction": "Use p3 only as a constrained rehearsal for finding home #8 as the link and then a third player when the press is late or the opponent is cover-only; do not present it as a solution to the on-time right-shoulder press. Require home #8 to protect the reception and make the next action explicit.",
+     "when": [
+      "The presser starts late or is constrained to a controlled approach in practice.",
+      "Home #8 can receive at feet with space to turn or protect.",
+      "The session is rehearsing the link from home #6 to home #8 to home #10, not scoring."
+     ],
+     "watchFor": [
+      "away #6 recovering to tackle home #8 after the first pass",
+      "away #8 marking home #8 goal-side",
+      "home #8 taking a heavy first touch toward pressure",
+      "the lane from home #8 to home #10 closing as home #8 holds"
+     ],
+     "avoidWhen": [
+      "the right-shoulder press arrives on time and can close within about 2 seconds",
+      "home #8 is tightly marked and cannot receive on the half-turn",
+      "the third-player lane to home #10 is screened and no alternative is rehearsed"
+     ],
+     "tradeoff": "p3 gets home #8 on the ball and avoided stalls in the synthetic sample, but under oA the representative and counterexample runs ended with away #6 tackling at about 3.2 seconds before home #8's pass to home #10; the cover-only program retained, so the cue is press timing, not proof of safety.",
+     "fallbackPlanId": null,
+     "evidenceIds": [
+      "p3-third-player:representative",
+      "p3-third-player:counterexample",
+      "p3-third-player:worst"
+     ]
+    },
+    {
+     "planId": "p1-turn-left",
+     "instruction": "Do not treat the carry-turn as a proven escape from the right shoulder; rehearse it only when the presser is already beaten and the lane to home #8 or home #4 is clearly outside pressure. If the turn stalls, the player should stop and reset rather than force the pass.",
+     "when": [
+      "The presser overcommits past home #6's outside shoulder.",
+      "Home #6 has a secure first touch and can protect the ball on the turn.",
+      "The practice is isolating the turn, not the full retention outcome."
+     ],
+     "watchFor": [
+      "the presser closing the turn within the first two seconds",
+      "home #6 turning into the presser rather than away",
+      "the pass to home #8 being blocked and the fallback to home #4 crossing the presser"
+     ],
+     "avoidWhen": [
+      "the presser arrives on time and the cover is set",
+      "home #6 cannot get his body across the ball",
+      "the only available pass is through the presser's zone"
+     ],
+     "tradeoff": "The turn can eliminate the presser if he overcommits, but it takes time and p1 stalled in 24 of 48 runs; in the representative and counterexample it was intercepted at about 1.8 to 2.0 seconds on the fallback pass.",
+     "fallbackPlanId": null,
+     "evidenceIds": [
+      "p1-turn-left:representative",
+      "p1-turn-left:counterexample",
+      "p1-turn-left:worst"
+     ]
+    }
+   ],
+   "questions": [
+    "Can you confirm whether away #6 is allowed to press at full speed from the right shoulder, or should the practice constrain the approach so home #6 can practise the first turn?",
+    "Is away #8 instructed to mark home #8 tightly, screen the central lane, or hold position? That changes whether the home #8 link is genuinely available.",
+    "Can home #4 receive on the half-turn under pressure, and does he have a safe switch to home #8, or is he only a safe backward option?",
+    "Should home #8 check away from the marker before receiving, or stay at feet as the fixed link?",
+    "Do you want to rehearse turning both shoulders, or only the left turn away from this right-shoulder press?",
+    "In the 6-outfield, no-goalkeeper practice, what restart rule should apply when possession is lost so the players still learn the decision?"
+   ]
+  },
+  "meta": {
+   "provider": "DeepSeek API",
+   "model": "deepseek-flash",
+   "generatedAt": "2026-12-01T04:47:29.356Z",
+   "elapsedMs": 62834,
+   "requestId": "eda8b855-cfcc-4033-ab68-ce28e6667236",
+   "usage": {
+    "inputTokens": 11324,
+    "outputTokens": 5918,
+    "cachedInputTokens": 11136,
+    "reasoningTokens": 4496,
+    "requests": 1
+   },
+   "attempts": [
+    {
+     "mode": "reasoning",
+     "ms": 62783,
+     "finishReason": "stop"
+    }
+   ]
+  }
+ }
+}

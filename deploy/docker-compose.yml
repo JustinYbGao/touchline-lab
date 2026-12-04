@@ -1,0 +1,60 @@
+# Touchline Lab judge demo: ONE container, reachable only through Caddy on the same host. PREPARED, NOT DEPLOYED.
+#
+# Server layout (see docs/DEPLOYMENT_PLAN.md, "Release runbook"):
+#   /opt/touchline/app/              the released source tree (made by `npm run package:release`; this file is /opt/touchline/app/deploy/docker-compose.yml)
+#   /opt/touchline/touchline.env     the real settings and the two secrets, root-owned, mode 600, created on the server, never in the tree or in chat
+#
+# Commands run from /opt/touchline/app/deploy:
+#   docker compose build            builds the image on the server (2 vCPU, 2 GB RAM: check `free -m` first, and build while nothing else heavy runs)
+#   docker compose up -d            starts it; restart policy brings it back after a reboot
+#   docker compose ps               shows health (the image's HEALTHCHECK calls /healthz)
+#   docker compose stop             stops this app only; `docker compose down` also removes the container
+#
+# Only this project's container is touched. Do not run `docker compose` commands for other projects, `docker system prune` or `docker volume prune`:
+# the retained PostgreSQL container and its data belong to the retired sites.
+
+name: touchline
+
+services:
+  touchline:
+    image: touchline-lab:judge
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: touchline-lab
+    restart: unless-stopped
+
+    # Real settings and secrets. The file must exist and be filled in before `up`; the server refuses to start with a missing key, a missing
+    # password or an ALLOWED_ORIGINS that still contains REPLACE, and with `restart: unless-stopped` that shows up as a restart loop in `docker compose logs`.
+    env_file: /opt/touchline/touchline.env
+
+    # Loopback only. Caddy reaches the app at 127.0.0.1:8080; nothing else on the network can. (A published port bypasses ufw-style host firewalls,
+    # which is why the bind address matters; the cloud firewall also leaves 8080 closed.)
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    # One instance, small and contained. The recorded session peaked at 99 MB resident; 512 MB is a starting size, not a measured concurrency need.
+    # memswap_limit equal to mem_limit forbids swap for this container: the host already swaps, and a swapping container is slow rather than failed.
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    # `docker stop` and `docker compose stop` send SIGTERM and wait this long before SIGKILL. The server drains running requests for up to
+    # SHUTDOWN_GRACE_MS (190 s) and then exits. That covers one 180 s provider attempt, not a task that needs a correction (~360 s), so stop, restart
+    # and redeploy only while nobody is generating; an interrupted task loses its answer although the provider has billed it.
+    stop_grace_period: 200s
+
+    # The server writes one JSON line per request and per provider call (counts only, no prompts and no secrets). Keep the disk safe.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

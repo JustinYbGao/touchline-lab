@@ -1,0 +1,30 @@
+# Touchline Lab: the ONE site block to ADD to the server's existing /etc/caddy/Caddyfile (Caddy 2.6.2 on that host). PREPARED, NOT INSTALLED.
+#
+# Rules for installing it (full procedure in docs/DEPLOYMENT_PLAN.md):
+#   - Replace the hostname below with the confirmed one. `touchline.justinybgao.com` is only a proposal; no DNS record has been created.
+#   - APPEND this block. Do not change, reorder or remove the existing blocks: the IP-only 421 rejection route and anything the owner keeps must stay as they are.
+#   - Back up the current file first, validate, then reload (a reload keeps existing connections):
+#       sudo cp -a /etc/caddy/Caddyfile /etc/caddy/Caddyfile.before-touchline-$(date -u +%Y%m%dT%H%M%SZ)
+#       sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+#       sudo systemctl reload caddy
+#   - Caddy obtains the certificate itself, so the hostname's A record must already point at this server and ports 80 and 443 must be reachable (the cloud
+#     firewall already allows them). Until the A record resolves, issuance fails and the site cannot be reached; it does not affect other sites.
+#
+# Rollback: put the backup file back and `sudo systemctl reload caddy`. Note that the retirement restore script for the old B2B and DormChef sites refuses to run
+# while Caddy differs from its two recorded states, so remove this block (restore the pre-Touchline backup) before ever using it.
+
+touchline.justinybgao.com {
+	# Compress the 1.9 MB front end. Model answers are small JSON.
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8080 {
+		transport http {
+			# A model answer arrives in ONE piece after up to ~180 s per provider attempt, and two attempts when a correction is needed (~360 s), with no
+			# bytes sent meanwhile. Caddy's default has no response-header timeout, so this only states the bound explicitly; it is above the worst case.
+			response_header_timeout 400s
+			dial_timeout 5s
+		}
+		# The app ignores X-Forwarded-For (TRUST_PROXY=0), so every visitor shares one per-minute bucket. Do not set TRUST_PROXY=1 without running
+		# qa/remote-verify.mjs against this proxy: it sends forged forwarded headers and checks the throttle is not evaded.
+	}
+}

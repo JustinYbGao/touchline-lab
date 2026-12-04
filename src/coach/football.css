@@ -1,0 +1,199 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Variable.ttf') format('truetype');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+.coach-shell {
+  --football-display: 'Barlow Condensed', Impact, sans-serif;
+  --coach-rail: 216px;
+  background: radial-gradient(ellipse at 90% 0, #24342045, transparent 45%), var(--coach-bg);
+}
+.coach-shell .coach-rail { gap: 31px; padding-top: 27px; background: #101618; }
+.coach-shell .coach-brand { gap: 11px; }
+.coach-shell .coach-brand > span { color: #18210d; border-radius: 2px; transform: skew(-7deg); }
+.coach-shell .coach-brand strong { font: 800 26px/.9 var(--football-display); letter-spacing: -.02em; text-transform: uppercase; }
+.coach-shell .coach-brand strong > span { display: block; margin: 5px 0 0; font: 500 9px/1 'DM Sans', sans-serif; letter-spacing: .34em; }
+.coach-shell .coach-rail nav { gap: 6px; padding-top: 21px; }
+.coach-shell .coach-rail nav a { min-height: 49px; border-radius: 3px; padding-left: 12px; gap: 11px; }
+.coach-shell .coach-rail nav a[aria-current='page'] { color: #d7ff82; border-color: #435334; background: linear-gradient(105deg, #31412a, #1b2520); }
+.coach-shell .coach-rail nav a[aria-current='page']::before { inset: 10px auto 10px -1px; width: 3px; border-radius: 0; }
+.football-nav-number { margin-left: auto; color: #8b9a91; font: 800 15px/1 var(--football-display); }
+.coach-rail nav a[aria-current='page'] .football-nav-number { color: var(--coach-accent); }
+.football-rail-art { position: relative; min-height: 172px; margin-top: auto; padding: 18px 12px; overflow: hidden; border-top: 1px solid #29332f; }
+.football-rail-art > span { position: relative; z-index: 1; font: 800 34px/.9 var(--football-display); color: #9eae9d; }
+.football-rail-pitch { position: absolute; width: 154px; height: 96px; right: -12px; bottom: 0; transform: rotate(-29deg) skew(10deg); border: 1px solid #536946; background: repeating-linear-gradient(90deg, #25422730 0 16px, #294a2930 16px 32px); }
+.football-rail-pitch::before { content: ''; position: absolute; height: 100%; left: 50%; border-left: 1px solid #536946; }
+.football-rail-pitch::after { content: ''; position: absolute; width: 38px; height: 38px; border: 1px solid #536946; border-radius: 50%; top: 28px; left: 57px; }
+.football-rail-pitch i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #ceff65; top: 24px; right: 30px; box-shadow: -32px 38px #ceff6566, -66px 8px #ceff6544, 0 0 20px #ceff6577; }
+.coach-shell .coach-rail-footer { margin-top: 0; }
+.coach-shell .coach-topbar { background: #101618c9; min-height: 66px; padding-inline: clamp(24px, 3.5vw, 52px); }
+.coach-workspace-label { text-transform: uppercase; letter-spacing: .16em; font-size: 10px; }
+.coach-workspace-label svg { width: 14px; }
+.coach-shell .coach-content { max-width: 1500px; padding-top: 28px; }
+.coach-page-heading { align-items: center; margin-bottom: 26px; }
+.coach-shell .coach-page-heading h1 { font: 800 clamp(44px, 4.8vw, 66px)/.95 var(--football-display); letter-spacing: -.015em; text-transform: uppercase; }
+.coach-page-heading > div { position: relative; padding-left: 17px; }
+.coach-page-heading > div::before { content: ''; position: absolute; left: 0; top: 3px; width: 4px; height: 100%; max-height: 63px; background: var(--coach-accent); transform: skewY(-24deg); }
+.coach-shell .coach-kicker { font-size: 10px; letter-spacing: .15em; font-weight: 650; }
+.coach-shell .coach-page-heading .coach-kicker { color: #b3bdb1; margin: 0 0 10px; }
+.coach-shell .coach-card { border-radius: 6px; box-shadow: 0 4px 22px #00000016; }
+.coach-shell .coach-card-heading h2 { font-size: 16px; }
+.coach-shell .coach-button { border-radius: 3px; transition: background .18s, border-color .18s, transform .18s, box-shadow .18s; }
+.coach-shell .coach-primary { color: #18220c; font-weight: 750 !important; background: linear-gradient(-45deg, transparent 6px, #ceff65 6px); border-color: transparent; padding-right: 20px; }
+.coach-shell .coach-primary:hover:not(:disabled) { background: linear-gradient(-45deg, transparent 6px, #e0ff9f 6px); border-color: transparent; transform: translateY(-2px); }
+.coach-shell .coach-primary:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #15200d, inset 0 0 0 5px #f1ffd4; }
+.coach-shell .coach-quiet:hover:not(:disabled) { background: #27302a; }
+.coach-shell .coach-chip { border-radius: 3px; }
+.coach-shell .coach-fold > summary:hover { color: #d8f5b5; }
+.coach-shell :is(textarea, select, input[type='text'], input[type='number']) { border-radius: 3px; }
+.coach-shell :is(.coach-card, .development-player-banner) { animation: football-enter .38s ease-out both; }
+
+/* The player card uses the scene's jersey number and actual notebook counts. */
+.coach-shell .development-player-banner { display: grid; grid-template-columns: 190px minmax(0, 1fr) 152px; gap: 27px; min-height: 270px; padding: 10px 30px 10px 15px; position: relative; isolation: isolate; overflow: hidden; border: 1px solid #485637; border-radius: 6px; background: radial-gradient(ellipse at 10% 40%, #4c672b90, transparent 49%), linear-gradient(110deg, #1c2a1b, #131c1a 75%); }
+.development-player-banner::before { content: ''; position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 60px, #cbff7010 61px 62px, transparent 63px 110px); mask-image: linear-gradient(90deg, #000, transparent 75%); }
+.development-player-banner::after { content: ''; position: absolute; z-index: -1; width: 280px; height: 280px; border: 35px solid #c8ff6e06; transform: rotate(-18deg); right: -20px; bottom: -100px; }
+.football-player-identity { min-width: 0; padding-block: 20px; }
+.coach-shell .football-player-identity h2 { font: 800 clamp(36px, 4vw, 58px)/.95 var(--football-display); text-transform: uppercase; letter-spacing: -.015em; max-width: 17ch; }
+.coach-shell .football-player-identity p:last-child { color: #bbc9b4; font-size: 13px; line-height: 1.65; margin-top: 16px; max-width: 51ch; }
+.football-status-dot { display: inline-block; width: 5px; height: 5px; margin-right: 5px; vertical-align: 2px; background: #ceff65; box-shadow: 0 0 10px #cfff6555; }
+.football-player-stats { margin: 0; border-left: 1px solid #93ad6c38; padding-left: 25px; display: grid; gap: 21px; }
+.football-player-stats > div { display: flex; flex-direction: column-reverse; }
+.football-player-stats dt { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: #aebfa5; margin-top: 4px; }
+.football-player-stats dd { font: 800 52px/.9 var(--football-display); margin: 0; color: #dbff9c; }
+.football-kit { position: relative; display: grid; justify-items: center; perspective: 700px; }
+.football-kit svg { width: 100%; max-width: 195px; transform: rotate(-9deg) rotateY(-14deg); filter: drop-shadow(12px 20px 12px #0007); transition: transform .3s ease; }
+.development-player-banner:hover .football-kit svg { transform: rotate(-4deg) rotateY(4deg) translateY(-4px); }
+.football-kit-orbit { position: absolute; width: 180px; height: 180px; border: 1px solid #d3ff6f3b; border-radius: 50%; top: 22px; box-shadow: 0 0 0 17px #c6f66406, 0 0 0 35px #c6f66405; }
+.football-kit-caption { color: #a1b58f; font: 8px/1 monospace; letter-spacing: .17em; margin-bottom: 9px; }
+
+/* A lit stadium frame; the pitch and all player coordinates remain real SVG. */
+.football-stage { position: relative; isolation: isolate; overflow: hidden; padding: 17px 20px 12px; border: 1px solid #42533b; border-radius: 5px; background: radial-gradient(ellipse at 50% 0%, #47633355, transparent 58%), #0c1411; }
+.football-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(0deg, #74915c0b 0 1px, transparent 1px 5px); pointer-events: none; }
+.football-stage-lights { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.football-stage-lights i { position: absolute; width: 76px; height: 8px; top: 3px; left: 12%; background: repeating-linear-gradient(90deg, #e4ffc9 0 4px, #5f7858 5px 7px); box-shadow: 0 7px 30px 6px #d3ff8755; transform: rotate(-8deg); }
+.football-stage-lights i:nth-child(2) { left: auto; right: 12%; transform: rotate(8deg); }
+.football-stage-lights i:nth-child(3), .football-stage-lights i:nth-child(4) { top: auto; bottom: -6px; opacity: .5; }
+.football-stage-lights i:nth-child(4) { left: auto; right: 12%; }
+.football-stage-hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 1px 18px; color: #acba9e; font: 9px/1 monospace; letter-spacing: .1em; text-transform: uppercase; }
+.football-stage-hud > span:first-child { color: #e5f5d4; }
+.football-stage-hud i { display: inline-block; width: 5px; height: 5px; background: #cfff76; margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 10px #cfff7699; }
+.football-stage-surface { position: relative; }
+.coach-shell .football-stage .pitch { border: 1px solid #667d4e; border-radius: 3px; overflow: hidden; box-shadow: 0 12px 24px #0005, 0 3px 0 #53663a, 0 5px 0 #182416; }
+.coach-shell .football-stage .pitch-surround { fill: #132319; }
+.coach-shell .football-stage .pitch-grass { fill: #274630; }
+.coach-shell .football-stage .pitch-markings { stroke: #c8e2a6; opacity: .57; }
+.coach-shell .football-stage .player-marker > circle { filter: drop-shadow(0 .5px .35px #0009); }
+.coach-shell .football-stage .pitch-marker-note { color: #b2bfa7; font-size: 10px; margin-top: 12px; }
+.football-stage-legend { display: flex; align-items: center; gap: 18px; padding: 16px 0 1px; color: #a6b49b; font-size: 10px; }
+.football-stage-legend i { display: inline-block; width: 6px; height: 6px; background: #c2fa89; border-radius: 50%; margin-right: 6px; }
+.football-stage-legend > span:nth-child(2) i { background: #86a9db; }
+.football-stage-direction { margin-left: auto; font: 9px/1 monospace; letter-spacing: .13em; }
+.is-training-ground .football-stage-surface { transform: perspective(1200px) rotateX(8deg); transform-origin: 50% 90%; }
+.coach-shell .practice-board { padding: 20px; }
+.coach-shell .practice-overview { grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); }
+.coach-shell .practice-heading h2 { font-size: clamp(21px, 2.1vw, 28px); }
+.coach-shell .practice-schedule { background: #141c1b; }
+.practice-schedule .practice-duration { color: #d7e9c4; }
+.coach-shell .practice-schedule button { padding: 18px 12px; border-radius: 3px; gap: 15px; }
+.coach-shell .practice-schedule button[aria-pressed='true'] { border-color: #8aab53; background: linear-gradient(110deg, #334426, #22301f); box-shadow: inset 3px 0 #ceff65; }
+.coach-shell .practice-phase-number { font: 800 32px/1 var(--football-display); color: #8d9d88; }
+.practice-schedule button strong { font-weight: 600; }
+.coach-shell .practice-phase { border-left-width: 4px; background: linear-gradient(110deg, #202b21, #141a1d 60%); }
+.coach-shell .practice-phase-heading h3 { font-size: 21px; font-weight: 600; }
+.practice-cues svg { padding: 2px; width: 20px; height: 20px; background: #354529; border-radius: 50%; }
+
+/* Broadcast-style comparison cards, driven by the existing simulation counts. */
+.coach-shell .coach-option { position: relative; overflow: hidden; border-radius: 4px; padding: 18px; background: #182021; border-color: #36423c; }
+.coach-shell .coach-option[aria-pressed='true'] { background: linear-gradient(135deg, #334229, #1d281d); border-color: #b9df75; box-shadow: inset 0 3px #ceff65, 0 4px 25px #aaff2209; }
+.coach-shell .coach-option:hover { transform: translateY(-3px); border-color: #b7d88d; }
+.football-option-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+.football-option-index { font: 800 36px/1 var(--football-display); color: #83957c; }
+.coach-option[aria-pressed='true'] .football-option-index { color: #ceff65; }
+.football-option-label { display: flex; align-items: center; gap: 8px; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: #acba9f; }
+.coach-shell .coach-option > strong { font-size: 17px; line-height: 1.25; font-weight: 600; min-height: 43px; display: block; }
+.coach-shell .coach-option-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.coach-option-counts > span { display: flex; flex-direction: column; gap: 4px; font-size: 10px; color: #b5c1af; }
+.coach-option-counts b { font: 800 31px/1 var(--football-display); color: #ebf5df; }
+.coach-option-counts > span:first-child b { color: #d3fb9d; }
+.coach-option-counts > span:nth-child(2) b { color: #edb58e; }
+.coach-option-counts > span:nth-child(3) b { color: #a6c2df; }
+.coach-option-counts small { font: 11px/1 'DM Sans', sans-serif; color: #a4b09e; margin-left: 2px; }
+.football-outcome-bar { display: flex; gap: 2px; height: 3px; background: #2e382c; margin-top: 17px; overflow: hidden; border-radius: 3px; }
+.football-outcome-bar i { background: #c6f281; }
+.football-outcome-bar i:nth-child(2) { background: #cf9673; }
+.football-outcome-bar i:nth-child(3) { background: #8fadd0; }
+.coach-replay-track figcaption { padding: 3px 0 12px; }
+.coach-replay-track figcaption strong { font-size: 17px; }
+.coach-replay-tracks.has-comparison .football-stage { padding: 10px; }
+.coach-replay-tracks.has-comparison .football-stage-hud > span:last-child { display: none; }
+.coach-shell .coach-playback { padding: 12px; background: #1b2420; border: 1px solid #344330; border-radius: 4px; }
+.coach-playback .coach-icon-button:first-child { background: #ceff65; color: #15200d; border-color: #ceff65; }
+.coach-shell .development-review-body > h3, .coach-shell .coach-brief-summary h3 { font-size: clamp(23px, 2.6vw, 32px); font-weight: 550; color: #e9f2df; }
+.coach-shell .development-reconstruction { font-size: 12px; background: #25231b; color: #c7c1ad; }
+.coach-shell .development-source.is-illustrative { color: #e2c495; }
+.coach-shell .development-moment { transition: border-color .18s; }
+.coach-shell .development-moment:hover { border-color: #536448; }
+
+@keyframes football-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1120px) {
+  .coach-shell { --coach-rail: 194px; }
+  .coach-shell .practice-overview { grid-template-columns: minmax(0, 1fr); }
+  .coach-shell .development-player-banner { grid-template-columns: 140px minmax(0, 1fr) 115px; gap: 17px; padding-right: 20px; min-height: 230px; }
+  .football-player-stats { padding-left: 17px; }
+  .football-kit-orbit { width: 135px; height: 135px; }
+  .football-kit-caption { font-size: 6px; }
+  .coach-shell .football-player-identity h2 { font-size: 40px; }
+}
+@media (max-width: 735px) {
+  .coach-shell .coach-rail { padding: 13px 15px 0; gap: 13px; }
+  .coach-shell .coach-brand strong { font-size: 24px; }
+  .coach-shell .coach-brand strong > span { display: inline; margin-left: 7px; font-size: 9px; }
+  .coach-shell .coach-rail nav { padding-top: 0; gap: 3px; }
+  .coach-shell .coach-rail nav a { padding: 10px 2px; gap: 5px; font-size: 10px; }
+  .football-nav-number, .football-rail-art { display: none; }
+  .coach-shell .coach-rail nav a[aria-current='page']::before { inset: auto 12% 0; height: 2px; width: auto; }
+  .coach-shell .coach-topbar { padding: 10px 15px; }
+  .coach-shell .coach-content { padding-top: 25px; }
+  .coach-shell .coach-page-heading h1 { font-size: 46px; }
+  .coach-shell .coach-page-heading p:last-child { font-size: 12px; }
+  .coach-shell .development-player-banner { grid-template-columns: 110px minmax(0, 1fr); gap: 8px 17px; padding: 16px; }
+  .football-player-identity { padding: 10px 0; }
+  .coach-shell .football-player-identity h2 { font-size: 36px; }
+  .football-kit-orbit { width: 105px; height: 105px; }
+  .football-kit-caption { display: none; }
+  .football-player-stats { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; border-left: 0; border-top: 1px solid #93ad6c38; padding: 16px 0 0; }
+  .football-player-stats > div { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 13px; }
+  .football-player-stats dd { font-size: 36px; }
+  .football-player-stats dt { max-width: 11ch; font-size: 9px; margin: 0; }
+  .football-stage { padding: 12px 12px 10px; }
+  .football-stage-hud { font-size: 8px; }
+  .football-stage-hud > span:last-child { display: none; }
+  .coach-shell .practice-board { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coach-shell *, .coach-shell *::before, .coach-shell *::after { animation: none !important; transition: none !important; }
+  .development-player-banner:hover .football-kit svg { transform: rotate(-9deg) rotateY(-14deg); }
+  .coach-shell .coach-option:hover, .coach-shell .coach-primary:hover:not(:disabled) { transform: none; }
+}
+@media print {
+  .coach-shell.is-training { --coach-panel: #fff; --coach-inner: #fff; color-scheme: light; }
+  .coach-shell.is-training *, .coach-shell.is-training *::before, .coach-shell.is-training *::after { animation: none !important; box-shadow: none !important; }
+  .football-stage { padding: 4pt; background: #fff; border-color: #899681; }
+  .football-stage::before, .football-stage-lights, .football-stage-hud, .football-stage-legend { display: none; }
+  .is-training-ground .football-stage-surface { transform: none; }
+  .coach-shell.is-training .practice-overview { display: block; }
+  .coach-shell.is-training .practice-heading h2 { font-size: 17pt; }
+  .coach-shell.is-training .practice-phase-heading h3 { font-size: 13pt; }
+  .coach-shell.is-training .practice-cues svg { background: transparent; }
+  .coach-shell.is-training .football-stage .pitch-marker-note { color: #495449; }
+}

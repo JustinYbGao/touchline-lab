@@ -1,0 +1,15 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+!.env.example
+.superpowers/
+
+.qa-tools/
+dist-server/
+release/
+deploy/*.env
+release/
+deploy/*.env

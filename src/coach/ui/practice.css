@@ -1,0 +1,96 @@
+.practice-workspace { gap: 24px; }
+.coach-resource-form.coach-fold { padding: 0 20px; background: transparent; }
+.practice-resource-summary { margin-left: auto; color: var(--coach-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.practice-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 3px 0 8px; }
+.practice-heading > div:first-child { max-width: 680px; }
+.practice-workspace .practice-heading h2 { font-size: clamp(23px, 2.4vw, 31px); font-weight: 550; letter-spacing: -.04em; line-height: 1.2; }
+.practice-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.practice-overview { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(265px, 1fr); gap: 20px; align-items: start; }
+.practice-workspace .practice-board { padding: 20px; overflow: hidden; }
+.practice-board .coach-card-heading { margin-bottom: 16px; }
+.practice-board .pitch { border-radius: 8px; overflow: hidden; }
+.practice-board .pitch-marker-note { margin: 8px 0 0; color: var(--coach-muted); font-size: 12px; }
+.practice-lineup, .practice-duration, .practice-board-footer > span, .practice-provenance { display: inline-flex; align-items: center; gap: 6px; color: var(--coach-muted); font-size: 12px; }
+.practice-board-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 15px; }
+.practice-board .practice-setup-details { margin-top: 14px; }
+.practice-setup-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.practice-workspace .practice-schedule { padding: 22px 18px 16px; }
+.practice-schedule .coach-card-heading { padding: 0 6px; }
+.practice-schedule ol { padding: 0; margin: 0; list-style: none; display: grid; gap: 8px; }
+.practice-schedule button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 12px; text-align: left; border: 1px solid transparent; border-radius: 9px; }
+.practice-schedule button:hover { background: var(--coach-inner); }
+.practice-schedule button[aria-pressed="true"] { background: #273522; border-color: #76984e; }
+.practice-schedule button > span:nth-child(2) { flex: 1; }
+.practice-schedule button > svg { color: var(--coach-accent); opacity: 0; }
+.practice-schedule button[aria-pressed="true"] > svg { opacity: 1; }
+.practice-schedule strong { display: block; font-size: 14px; font-weight: 560; line-height: 1.4; }
+.practice-schedule small { display: block; margin-top: 7px; color: var(--coach-muted); font-size: 12px; }
+.practice-phase-number { align-self: flex-start; font-size: 12px; font-variant-numeric: tabular-nums; padding-top: 2px; color: var(--coach-muted); }
+.practice-schedule button[aria-pressed="true"] .practice-phase-number { color: var(--coach-accent); }
+.practice-provenance { margin: 22px 6px 0; padding-top: 16px; border-top: 1px solid var(--coach-line); display: flex; }
+.practice-workspace .practice-phase { border-left: 3px solid var(--coach-accent); }
+.practice-phase[hidden] { display: none; }
+.practice-workspace .practice-phase-heading h3 { font-size: 20px; font-weight: 550; }
+.practice-cues { display: grid; grid-template-columns: 100px 1fr; gap: 16px; margin: 24px 0 20px; }
+.practice-cue-label { color: var(--coach-muted); font-size: 12px; padding-top: 3px; }
+.practice-cues ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+.practice-cues li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+.practice-cues svg { color: var(--coach-accent); align-self: flex-start; margin-top: 3px; }
+.practice-phase .coach-disclosure p, .practice-reference p, .practice-reference .coach-list { max-width: 78ch; }
+.practice-workspace .practice-reference { padding-block: 20px; }
+.practice-reference .coach-disclosure { margin-top: 0; }
+.practice-reference .coach-disclosure[open] { padding-bottom: 20px; }
+.practice-reference .coach-variation-grid { grid-template-columns: 1fr; }
+.practice-reference .coach-variation-grid > div { padding: 20px; }
+.practice-reference .coach-variation-grid h3 { margin-bottom: 10px; }
+.practice-reference .coach-kicker { margin-bottom: 15px; }
+.practice-tools .coach-button:first-child { width: 44px; padding: 0; }
+@media (max-width: 1120px) {
+  .practice-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .practice-overview { grid-template-columns: minmax(0, 1fr); }
+  .practice-schedule ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .practice-schedule button { height: 100%; align-items: flex-start; padding: 12px; gap: 8px; }
+  .practice-schedule button > svg { display: none; }
+}
+@media (max-width: 600px) {
+  .practice-workspace, .coach-practice-card { gap: 16px; }
+  .practice-heading { padding-top: 4px; }
+  .practice-workspace .practice-heading h2 { font-size: 25px; }
+  .practice-tools { width: 100%; }
+  .practice-tools .coach-primary { flex: 1; }
+  .practice-workspace .practice-board { padding: 16px; }
+  .practice-schedule ol { grid-template-columns: minmax(0, 1fr); }
+  .practice-schedule button { align-items: center; }
+  .practice-schedule button > svg { display: block; }
+  .practice-schedule small { margin-top: 3px; }
+  .practice-phase-number { align-self: center; }
+  .practice-cues { grid-template-columns: 1fr; gap: 12px; }
+  .practice-cues ul { grid-template-columns: 1fr; }
+  .practice-setup-columns { grid-template-columns: 1fr; }
+  .coach-resource-form.coach-fold { padding-inline: 14px; }
+  .coach-resource-form > summary { flex-wrap: wrap; gap: 4px 8px; padding-block: 10px; }
+  .practice-resource-summary { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .coach-fold > summary .fold-chevron { transition: none; } }
+@media print {
+  .practice-phase[hidden] { display: block; }
+  .practice-tools, .practice-phase .coach-disclosure > summary { display: none; }
+  /* The phases live inside the schedule column on screen; print the phases, not the column's own list and heading. */
+  .practice-schedule { display: block; padding: 0; border: 0; background: none; }
+  .practice-schedule > .coach-card-heading, .practice-schedule > ol, .practice-schedule > .practice-provenance { display: none; }
+  .practice-schedule .practice-phase, .coach-shell .practice-schedule .practice-phase { margin-top: 8pt; padding: 8pt 0 0; border-top: 1pt solid var(--coach-line); background: #fff; background-image: none; }
+  .practice-overview, .practice-cues, .practice-cues ul { display: block; }
+  .practice-heading { display: block; padding: 10pt; }
+  .practice-phase, .practice-board, .practice-reference .coach-variation-grid > div { break-inside: avoid; }
+  .practice-reference .coach-variation-grid > div { background: #fff; }
+  .practice-reference .coach-disclosure[open] { padding-bottom: 8pt; }
+  .practice-board .pitch-wrap { max-width: 400px; }
+}
+
+/* Active phase lives beside the setup pitch: cues, rules, end condition and reset stay in view. */
+.practice-schedule .practice-phase { margin-top: 14px; padding: 16px 6px 4px 14px; border-top: 1px solid var(--coach-line); }
+.practice-schedule .practice-phase-heading h3 { font-size: 18px; }
+.practice-schedule .practice-cues { grid-template-columns: 1fr; gap: 8px; margin: 12px 0; }
+.practice-schedule .practice-cues ul { grid-template-columns: 1fr; gap: 8px; }
+.practice-schedule .practice-cues li { font-size: 14px; }
+.practice-schedule .practice-provenance { margin-top: 14px; }

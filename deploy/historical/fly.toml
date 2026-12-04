@@ -1,0 +1,73 @@
+# SUPERSEDED 2026-11-29. NOT the active deployment route. Kept only as a record of the Fly.io alternative that was prepared and never used.
+# The owner chose to host on their existing Tencent Cloud Hong Kong server; the active files are docker-compose.yml, Caddyfile.touchline and
+# touchline.env.example in the parent folder, and docs/DEPLOYMENT_PLAN.md. No Fly account, app or Machine was ever created. Do not run `fly launch`.
+#
+# Touchline Lab judge demo: PROPOSED Fly.io configuration. A template only; no Fly app, account, Machine, secret or IP exists yet.
+#
+# Before the first deploy (all by the owner, after approving the release; see docs/DEPLOYMENT_PLAN.md "Judge demo release runbook"):
+#   1. Choose an available app name and replace BOTH placeholders below (the app name and the host inside ALLOWED_ORIGINS).
+#      The placeholders are deliberately invalid: `fly deploy` rejects the app name and the server refuses to start with REPLACE in ALLOWED_ORIGINS.
+#   2. Set the two secrets (never in this file): DEEPSEEK_API_KEY and BASIC_AUTH_PASSWORD (12+ characters). Use `fly secrets import --stage` so values
+#      come from stdin and stay out of shell history.
+#   3. Deploy exactly one Machine: `fly deploy --ha=false`. `min_machines_running` below is a floor, not a cap; --ha=false is what prevents the spare Machine.
+#
+# Settings below are Codex's proposal (JUDGE_DEMO_PLAN.md) as prepared by Kiro, checked against https://docs.fly.io/reference/configuration on 2026-11-28.
+
+app = "REPLACE-WITH-AVAILABLE-APP-NAME"
+primary_region = "iad"          # provisional: Machine prices vary by region; confirm the quote for the region in the account before creating anything
+
+# The server handles SIGTERM and SIGINT the same way: stop accepting, let running requests finish (up to SHUTDOWN_GRACE_MS), then exit.
+# kill_timeout (max 300 s) must exceed SHUTDOWN_GRACE_MS so a model call in flight is not cut off by a deploy or stop.
+kill_signal = "SIGTERM"
+kill_timeout = 200
+
+[build]
+  dockerfile = "Dockerfile"
+
+[deploy]
+  strategy = "rolling"          # one Machine is replaced in place: expect a short outage while a deploy swaps it
+
+[env]
+  # Non-secret settings only. DEEPSEEK_API_KEY and BASIC_AUTH_PASSWORD are Fly secrets and must never appear here.
+  PORT = "8080"
+  HOST = "0.0.0.0"
+  ALLOWED_ORIGINS = "https://REPLACE-WITH-AVAILABLE-APP-NAME.fly.dev"   # the exact public origin: https, no path, no trailing slash
+  BASIC_AUTH_USER = "judge"
+  # Proposed demo limits (soft and per process; they reset when the Machine restarts: see the budget contract in DEPLOYMENT_PLAN.md).
+  RATE_LIMIT_PER_MINUTE = "6"
+  DAILY_PROVIDER_CALL_CAP = "12"
+  DAILY_TOKEN_THRESHOLD = "100000"
+  # 0 = ignore X-Forwarded-For, so every visitor shares the proxy's address and one per-minute bucket. Do not advertise per-person limits.
+  TRUST_PROXY = "0"
+  SHUTDOWN_GRACE_MS = "190000"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # One always-on Machine. Auto-stop and auto-start are both off (Fly recommends setting them together): the service never idles out during
+  # judging, and a Machine you stop by hand stays stopped instead of being woken (and billed) by a request.
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 20
+    hard_limit = 40
+
+  # Model answers arrive in one piece after up to ~3 minutes per provider request (two with a correction) and send no bytes meanwhile.
+  # The proxy's default idle timeout is 60 s, which would cut them off, so raise it. The documented example value is 600 s.
+  [http_service.http_options]
+    idle_timeout = 600
+
+  # Runs against the Machine over Fly's private network, not through the public address, so no HTTPS redirect applies. /healthz needs no credentials.
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

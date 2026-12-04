@@ -1,0 +1,32 @@
+// LIVE provider run (uses the server-side key through the app's own endpoints). Usage: node qa/live-scenario.mjs <scenario-id>
+// Saves the exported case (prompt, model output, evidence manifest) under docs/evidence/kiro/ for later offline diagnosis.
+import fs from 'node:fs';
+import { check, finish, launch, OUT, startDevApp } from './lib.mjs';
+const URL_BASE = await startDevApp();
+const id = process.argv[2];
+const sc = JSON.parse(fs.readFileSync('docs/kiro-handoff/examples/acceptance-scenarios.json', 'utf8')).find(s => s.id === id);
+if (!sc) throw new Error('unknown scenario ' + id);
+const { browser, page, errors } = await launch();
+const api = []; page.on('response', r => { if (r.url().includes('/api/ai/') && !r.url().endsWith('/status')) api.push(`${r.url().split('/api/ai/')[1]} ${r.status()}`); });
+await page.goto(URL_BASE); await page.waitForTimeout(800);
+await page.locator('textarea').first().fill(sc.prompt);
+let t0 = Date.now();
+await page.getByRole('button', { name: /Build my situation|Build from text/ }).click();
+await page.waitForFunction(() => document.querySelector('.workflow-next') || document.querySelector('.coach-notice.is-error'), null, { timeout: 175000 }).catch(() => {});
+console.log(`intake ${Math.round((Date.now() - t0) / 1000)} s, api: ${api.join(', ')}`);
+const err = await page.locator('.coach-notice.is-error').first().innerText().catch(() => '');
+check(`${id}: intake returned a draft (no error)`, !err, err);
+await page.screenshot({ path: `${OUT}/live-${id}-situation.png` });
+await page.getByRole('button', { name: /^Test the options/ }).first().click();
+await page.waitForSelector('.tactical-test-suite', { timeout: 120000 });
+await page.waitForTimeout(1500);
+const options = await page.locator('.coach-option').evaluateAll(els => els.map(e => e.innerText.replace(/\n+/g, ' | ')));
+options.forEach(o => console.log('OPTION', o));
+check(`${id}: options generated and tested`, options.length >= 1);
+await page.screenshot({ path: `${OUT}/live-${id}-bench.png`, fullPage: true });
+const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export' }).click()]);
+const file = `docs/evidence/kiro/${id}-live-${new Date().toISOString().slice(0, 10)}${process.env.TAG ?? ''}.json`;
+await download.saveAs(file);
+console.log('saved', file);
+check(`${id}: no page errors`, errors.length === 0, errors[0]);
+await browser.close(); await finish();

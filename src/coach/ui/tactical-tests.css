@@ -1,0 +1,122 @@
+.testing-identity { display: flex; gap: 11px; align-items: center; color: #cfff76; }
+.testing-identity > svg { flex-shrink: 0; }
+.testing-identity strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .13em; }
+.testing-identity span { display: block; font-size: 12px; color: #afbfaa; margin-top: 5px; }
+.coach-intake-form > .testing-identity { border-top: 1px solid var(--coach-line); margin-top: 20px; padding-top: 17px; }
+.coach-shell .tactical-test-suite { padding: 22px 24px 0; background: radial-gradient(ellipse at 80% 0%, #4c5e292f, transparent 65%), #151e19; border-color: #50603e; overflow: hidden; }
+.tactical-test-suite-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.tactical-test-suite-heading .coach-button { min-height: 36px; font-size: 11px; }
+.tactical-suite-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0; gap: 18px; }
+.tactical-suite-metrics > div + div { border-left: 1px solid #3a4731; padding-left: 24px; }
+.tactical-suite-metrics strong { display: block; color: #e6f7d2; font: 800 44px/1 var(--football-display); }
+.tactical-suite-metrics small { font-size: 22px; color: #87997f; margin-left: 4px; }
+.tactical-suite-metrics span { display: block; color: #adbca3; font-size: 11px; margin-top: 6px; }
+.tactical-suite-metrics .has-failures strong { color: #f2ad99; }
+.tactical-test-pipeline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 24px; margin: 0 -24px; background: #0f1812; border-top: 1px solid #3e4c31; color: #7f9177; }
+.tactical-test-pipeline span { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #bccbb1; }
+.tactical-test-status { display: inline-flex; align-items: center; gap: 6px; align-self: start; border: 1px solid #4b5548; border-radius: 3px; padding: 5px 7px; font-size: 10px; line-height: 1.25; color: #b9c5ae; }
+.tactical-test-status.is-failing { color: #ffbba8; background: #422b25; border-color: #835041; }
+.coach-option > .tactical-test-status { margin-top: 15px; }
+.coach-shell .tactical-test-report { padding: 24px; border-color: #4b5844; }
+.coach-shell .tactical-test-report.has-counterexample { border-color: #805342; background: linear-gradient(135deg, #2b211c, #171d1b 55%); }
+.tactical-report-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.coach-shell .tactical-report-heading h2 { font: 800 clamp(26px, 2.7vw, 35px)/1.1 var(--football-display); text-transform: uppercase; margin-top: 9px; color: #ebeadc; }
+.tactical-report-option { color: #9eaf98; font-size: 12px; margin-top: 10px; }
+.tactical-report-option strong { color: #cbd8bf; font-weight: 500; }
+.tactical-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 17px; background: #111814; border: 1px solid #3e4937; border-radius: 4px; margin-top: 21px; }
+.tactical-checks span, .tactical-checks strong { display: block; font-size: 11px; }
+.tactical-checks span { color: #94a28c; margin-bottom: 6px; }
+.tactical-checks strong { color: #bdc7b3; font-weight: 500; }
+.tactical-checks .test-fail { color: #f1ac96; }
+.tactical-checks .test-met { color: #c2e59c; }
+.tactical-rule-failures { display: flex; gap: 8px; color: #e6b294; font-size: 12px; margin-top: 12px; }
+.tactical-manual-notes { color: #aebba4; font-size: 10px; margin-top: 10px; }
+.tactical-failure-detail { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 25px; margin-top: 24px; }
+.tactical-failure-outcome { display: flex; gap: 10px; align-items: center; color: #f6bda4; margin-bottom: 12px; }
+.tactical-failure-outcome span { display: block; font-size: 10px; color: #b0a18f; margin-bottom: 4px; }
+.tactical-failure-outcome strong { font-size: 19px; font-weight: 550; }
+.tactical-failure-explanation > p { font-size: 12px; line-height: 1.65; color: #bbc6b3; max-width: 55ch; margin-top: 8px; }
+.tactical-failure-explanation > p strong { color: #d8e7ca; font-weight: 550; }
+.tactical-failure-explanation > p em { font-style: normal; color: #c4e5a4; }
+.tactical-shrink-trace { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #7f9176; margin: 20px 0; }
+.tactical-shrink-trace span { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: #b9c6ae; }
+.tactical-shrink-trace b { color: #e3ebda; font-weight: 500; }
+.tactical-failure-explanation .coach-actions { gap: 8px; }
+.tactical-failure-explanation .coach-button { font-size: 12px; min-height: 39px; padding: 9px 13px; }
+.tactical-failing-input { border-left: 1px solid #5a4738; padding-left: 24px; }
+.tactical-failing-input h3 { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; color: #c1b598; margin-bottom: 13px; }
+.tactical-failing-input .coach-conditions { display: grid; gap: 12px; margin: 0; }
+.tactical-failing-input .coach-conditions > div { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 1.2fr); gap: 10px; }
+.tactical-failing-input .coach-conditions dt, .tactical-failing-input .coach-conditions dd { font-size: 11px; }
+.tactical-search-empty { display: flex; gap: 10px; align-items: flex-start; margin-top: 22px; color: #a6b69b; }
+.tactical-search-empty p { font-size: 12px; line-height: 1.7; max-width: 70ch; }
+.tactical-test-contract { margin-top: 24px; }
+.tactical-test-contract > summary { font-size: 12px; color: #c0cbb4; }
+.tactical-test-contract > p { font-size: 12px; line-height: 1.7; margin-top: 13px; }
+.tactical-contract-steps { display: grid; gap: 11px; margin: 0 0 14px; }
+.tactical-contract-steps > div { display: grid; grid-template-columns: 65px minmax(0, 1fr); gap: 14px; font-size: 12px; }
+.tactical-contract-steps dt { color: #b9d38b; font: 10px/1.7 monospace; }
+.tactical-contract-steps dd { margin: 0; color: #b9c6af; line-height: 1.7; }
+.tactical-reproduction-id { overflow-wrap: anywhere; }
+.tactical-reproduction-id code { font-size: 11px; color: #d2dcbe; }
+@media (max-width: 735px) {
+  .coach-shell .tactical-test-suite, .coach-shell .tactical-test-report { padding: 18px; }
+  .tactical-test-suite-heading, .tactical-report-heading { flex-direction: column; gap: 13px; }
+  .tactical-suite-metrics { gap: 9px; margin: 20px 0; }
+  .tactical-suite-metrics > div + div { padding-left: 12px; }
+  .tactical-suite-metrics strong { font-size: 34px; }
+  .tactical-suite-metrics span { font-size: 10px; line-height: 1.5; }
+  .tactical-test-pipeline { margin: 0 -18px -18px; padding: 13px 18px; flex-wrap: wrap; justify-content: flex-start; gap: 8px 12px; }
+  .tactical-test-pipeline span { font-size: 10px; }
+  .tactical-test-pipeline > svg { display: none; }
+  .tactical-checks { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
+  .tactical-checks > div { display: grid; grid-template-columns: 105px minmax(0, 1fr); align-items: baseline; gap: 10px; }
+  .tactical-checks span { margin: 0; }
+  .tactical-failure-detail { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .tactical-failing-input { padding: 18px 0 0; border-left: 0; border-top: 1px solid #5a4738; }
+  .tactical-failure-explanation .coach-actions { flex-direction: column; align-items: stretch; }
+}
+
+.tactical-retest { border: 1px solid var(--line, #2c363a); border-left: 3px solid #ff8a3d; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.tactical-retest.is-passes-original-check { border-left-color: #ceff65; }
+.tactical-retest strong { display: flex; align-items: center; gap: 6px; }
+.tactical-retest p { margin: 6px 0 0; }
+
+/* Pitch-first bench: replay beside the failure explanation; comparison tracks take the full row. */
+.coach-bench { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr); gap: 16px; align-items: start; }
+.coach-bench > .coach-replay:has(.has-comparison) { grid-column: 1 / -1; }
+.coach-bench > .coach-replay:has(.has-comparison) + .tactical-test-report { grid-column: 1 / -1; }
+.coach-bench .tactical-checks { grid-template-columns: 1fr; }
+.coach-bench .tactical-failure-detail { grid-template-columns: 1fr; }
+.coach-shell .tactical-test-pipeline { padding-block: 9px; }
+@media (max-width: 1100px) { .coach-bench { grid-template-columns: minmax(0, 1fr); } }
+
+/* Compact the evidence summary so the replay is reachable without a long scroll. */
+.coach-shell .tactical-test-suite { padding: 14px 20px 0; }
+.coach-shell .tactical-suite-metrics { margin: 12px 0 14px; }
+.coach-shell .tactical-suite-metrics strong { font-size: 32px; }
+.coach-shell .tactical-suite-metrics small { font-size: 17px; }
+.coach-shell .tactical-suite-metrics span { margin-top: 4px; }
+.coach-shell .tactical-test-pipeline { padding-block: 7px; margin-inline: -20px; }
+.coach-shell .coach-comparison { padding-block: 16px; }
+.coach-shell .coach-option { padding: 13px 15px; }
+.coach-shell .football-option-heading { margin-bottom: 8px; }
+.coach-shell .football-option-index { font-size: 26px; }
+.coach-shell .coach-option > strong { min-height: 0; font-size: 15px; }
+.coach-shell .coach-option > .tactical-test-status { margin-top: 9px; }
+.coach-shell .coach-option-counts { margin-top: 11px; }
+.coach-shell .coach-option-counts b { font-size: 24px; }
+.coach-shell .football-outcome-bar { margin-top: 10px; }
+
+.tactical-retest-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.tactical-retest-figures dt { font-size: 10px; color: #a9b7a0; text-transform: uppercase; letter-spacing: .06em; }
+.tactical-retest-figures dd { margin: 4px 0 0; font: 800 28px/1 var(--football-display); color: #ebf5df; }
+.tactical-retest.is-still-fails .tactical-retest-figures div:nth-child(2) dd, .tactical-retest.is-invalid .tactical-retest-figures div:nth-child(2) dd { color: #f1ac96; }
+.tactical-retest.is-passes-original-check .tactical-retest-figures div:nth-child(2) dd { color: #ceff65; }
+
+/* Narrow screens: a 2x2 grid keeps every stage readable. The old negative bottom margin clipped the wrapped row. */
+@media (max-width: 735px) {
+  .coach-shell .tactical-test-pipeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0 -20px; padding: 12px 20px; }
+  .coach-shell .tactical-test-pipeline > svg { display: none; }
+  .coach-shell .tactical-test-pipeline > span { font-size: 11px; min-width: 0; }
+}

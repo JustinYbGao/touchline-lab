@@ -1,0 +1,38 @@
+{
+  "name": "touchline-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && tsc -p tsconfig.server.json && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "build:server": "vite build --ssr server/production.ts --outDir dist-server --emptyOutDir",
+    "start": "node dist-server/production.js",
+    "qa:pipeline": "node qa/pipeline.mjs",
+    "qa:print": "node qa/print.mjs",
+    "qa:states": "node qa/state-matrix.mjs",
+    "qa:production": "node qa/production-smoke.mjs",
+    "qa:deploy": "node qa/deploy-verify.mjs",
+    "qa:context": "node qa/context-build.mjs",
+    "package:release": "node qa/package-release.mjs",
+    "qa:remote": "node qa/remote-verify.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "fast-check": "^4.10.2",
+    "lucide-react": "^1.73.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12"
+  }
+}

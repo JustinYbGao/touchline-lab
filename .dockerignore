@@ -1,0 +1,24 @@
+# Keep the build context small, but keep what the TYPE CHECK needs: `tsc -b` also compiles the test files, and two of them import the review
+# evidence under docs/kiro-handoff/review-evidence. So docs/ is excluded by its heavy subfolders only (no negation rules).
+node_modules
+.qa-tools
+.superpowers
+dist
+dist-server
+.git
+.env
+.env.*
+!.env.example
+docs/kiro-screenshots
+docs/evidence
+docs/superpowers
+docs/kiro-handoff/reference
+qa
+*.log
+tsconfig.tsbuildinfo
+# Judge-demo packaging choice (docs/RELEASE_MANIFEST_PROPOSAL.md): leave the Metrica sample-tracking derivative out of the image. Local source is untouched.
+# Only the legacy baseline (?mode=baseline) fetches it, and it falls back to its built-in scenarios when the file is missing.
+public/data/metrica-example.json
+scripts/import-metrica.mjs
+release
+deploy/*.env

@@ -1,0 +1,894 @@
+{
+ "runId": "latency-intake-pair-1",
+ "cell": "live-original",
+ "task": "intake",
+ "mode": "reasoning",
+ "order": 1,
+ "expected": "session",
+ "status": "delivered",
+ "startedAt": "2026-11-30T18:17:09.494Z",
+ "finishedAt": "2026-11-30T18:18:12.847Z",
+ "httpStatus": 200,
+ "requests": [
+  {
+   "sha256": "1b173a3486589e8228a194a5478670a078ff00baa0886d4cd2ce855ebbf41ea7",
+   "bytes": 18164,
+   "thinking": {
+    "type": "enabled"
+   }
+  }
+ ],
+ "attempts": [
+  {
+   "event": "model-attempt",
+   "at": "2026-11-30T18:18:12.725Z",
+   "task": "intake",
+   "attempt": 0,
+   "model": "deepseek-flash",
+   "mode": "reasoning",
+   "thinking": "enabled",
+   "effort": "low",
+   "outcome": "ok",
+   "providerMs": 63226,
+   "httpStatus": 200,
+   "finishReason": "stop",
+   "headersMs": 417,
+   "bodyMs": 62808,
+   "parsed": true,
+   "validated": true,
+   "receipt": "usage",
+   "validationMs": 3,
+   "inputTokens": 4081,
+   "outputTokens": 12697,
+   "reasoningTokens": 9201
+  }
+ ],
+ "ledger": [
+  {
+   "index": 1,
+   "label": "live-original:intake:reasoning",
+   "state": "receipted",
+   "reserveTokens": 34548,
+   "chargedTokens": 16778,
+   "inputTokens": 4081,
+   "outputTokens": 12697
+  }
+ ],
+ "checks": {
+  "resourcesPreserved": "pass",
+  "carrierCorrect": "pass",
+  "namedPlayersPresent": "pass",
+  "plansDistinct": "pass",
+  "opponentProgramsPresent": "pass",
+  "noProvenImpossibleProgram": "pass",
+  "noConstraintViolation": "pass"
+ },
+ "requiredChecks": [
+  "resourcesPreserved",
+  "carrierCorrect",
+  "namedPlayersPresent",
+  "plansDistinct",
+  "opponentProgramsPresent",
+  "noProvenImpossibleProgram",
+  "noConstraintViolation"
+ ],
+ "quality": "pass",
+ "detail": {
+  "plans": 3,
+  "opponents": 3,
+  "violations": 0,
+  "perPlan": [
+   {
+    "planId": "plan-third-player",
+    "samples": 72,
+    "retained": 69,
+    "stalled": 0,
+    "shots": 0,
+    "turnovers": 3,
+    "counterexample": true
+   },
+   {
+    "planId": "plan-bounce-to-4",
+    "samples": 72,
+    "retained": 28,
+    "stalled": 0,
+    "shots": 0,
+    "turnovers": 44,
+    "counterexample": true
+   },
+   {
+    "planId": "plan-turn-away",
+    "samples": 72,
+    "retained": 24,
+    "stalled": 0,
+    "shots": 0,
+    "turnovers": 48,
+    "counterexample": true
+   }
+  ]
+ },
+ "summaryCell": {
+  "cell": "live-original",
+  "task": "intake",
+  "mode": "reasoning",
+  "order": 1,
+  "expected": "session",
+  "requestOk": true,
+  "delivered": true,
+  "checks": {
+   "resourcesPreserved": "pass",
+   "carrierCorrect": "pass",
+   "namedPlayersPresent": "pass",
+   "plansDistinct": "pass",
+   "opponentProgramsPresent": "pass",
+   "noProvenImpossibleProgram": "pass",
+   "noConstraintViolation": "pass"
+  },
+  "requiredChecks": [
+   "resourcesPreserved",
+   "carrierCorrect",
+   "namedPlayersPresent",
+   "plansDistinct",
+   "opponentProgramsPresent",
+   "noProvenImpossibleProgram",
+   "noConstraintViolation"
+  ],
+  "quality": "pass",
+  "totalMs": 63231,
+  "providerMs": [
+   63226
+  ],
+  "corrected": false,
+  "attempts": [
+   {
+    "mode": "reasoning",
+    "finishReason": "stop",
+    "outputTokens": 12697,
+    "reasoningTokens": 9201,
+    "inputTokens": 4081
+   }
+  ],
+  "tokens": {
+   "input": 4081,
+   "output": 12697,
+   "reasoning": 9201
+  },
+  "unreceiptedAttempts": 0,
+  "estimatedTokens": 0
+ },
+ "result": {
+  "message": "I’ve drafted a central-midfield retention case around your home #6 at roughly x=52, y=34, facing his own goal. The three home plans contrast a bounce back to home #4, a turn away from the right-shoulder press, and a third-player combination through home #8. The away programs show plausible pressure, marking and central cover rather than a guaranteed trap. No simulation has run; this is a draft for review. You supplied 6 outfield players, 0 goalkeepers and 12 minutes, so those resource limits are preserved. The 22-player scene is a positional scaffold with placeholder goalkeepers and assumed surrounding positions. Please review the assumptions and answer the questions if you want the presser behaviour or home #8’s angle changed.",
+  "questions": [
+   "Should the away presser from #6’s right shoulder be modelled as a persistent marker when #6 turns, or as a short presser who relies on cover?",
+   "Is home #8’s “angle ahead” meant primarily as a forward receiving option, a bounce option, or both?",
+   "Do you want the practice area limited to central midfield around x=52, y=34, or expanded toward the left or right half-spaces?"
+  ],
+  "session": {
+   "title": "Central midfield retention: #6 facing own goal",
+   "brief": "Draft possession practice for home #6 receiving centrally at approximately x=52, y=34 while facing his own goal. The key decisions are whether to turn away from a right-shoulder press, bounce the ball back to home #4, or use home #8 as a third player.",
+   "facts": [
+    "Home #6 receives centrally at approximately x=52, y=34 facing his own goal.",
+    "An opponent presses from home #6’s right shoulder.",
+    "Home #8 offers a passing angle ahead; home #4 supports behind.",
+    "The coach wants to retain possession and rehearse when to turn, bounce the ball back or find a third player.",
+    "Practice resources supplied: 6 outfield players, 0 goalkeepers, 12 minutes."
+   ],
+   "assumptions": [
+    "Home #8’s exact position is inferred as x=64, y=28.",
+    "Home #4’s exact position is inferred as x=44, y=30.",
+    "The away presser is treated as away #6 at approximately x=51, y=36.2.",
+    "All other 22-player positions are draft scaffolding, including placeholder goalkeepers.",
+    "All velocities are zero because no movement was supplied."
+   ],
+   "limitations": [
+    "Short ground-ball model; no real success probabilities are available.",
+    "Player skill, footedness, aerial ability, fouls and physical duels are not quantitatively modelled.",
+    "The scene includes placeholder goalkeepers even though the supplied practice resources state no goalkeepers.",
+    "No simulation has run; this is a draft for review."
+   ],
+   "objective": "retain",
+   "scene": {
+    "id": "central-midfield-retention-6",
+    "title": "Home #6 receives centrally facing own goal",
+    "subtitle": "Draft 22-player scaffold around x=52, y=34",
+    "description": "Home #6 has the ball centrally at approximately x=52, y=34 and faces his own goal. Away #6 presses from his right shoulder. Home #8 offers an angle ahead and home #4 supports behind. Surrounding positions are hypothetical scaffolding for a retention decision.",
+    "source": "synthetic",
+    "sourceLabel": "AI-generated hypothetical scenario",
+    "players": [
+     {
+      "x": 5,
+      "y": 34,
+      "id": 1,
+      "number": 1,
+      "team": "home",
+      "role": "GK",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 28,
+      "y": 24,
+      "id": 2,
+      "number": 2,
+      "team": "home",
+      "role": "CB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 28,
+      "y": 44,
+      "id": 3,
+      "number": 3,
+      "team": "home",
+      "role": "CB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 44,
+      "y": 30,
+      "id": 4,
+      "number": 4,
+      "team": "home",
+      "role": "CM",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 36,
+      "y": 14,
+      "id": 5,
+      "number": 5,
+      "team": "home",
+      "role": "FB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 52,
+      "y": 34,
+      "id": 6,
+      "number": 6,
+      "team": "home",
+      "role": "CM",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 36,
+      "y": 54,
+      "id": 7,
+      "number": 7,
+      "team": "home",
+      "role": "FB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 64,
+      "y": 28,
+      "id": 8,
+      "number": 8,
+      "team": "home",
+      "role": "CM",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 80,
+      "y": 34,
+      "id": 9,
+      "number": 9,
+      "team": "home",
+      "role": "ST",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 72,
+      "y": 20,
+      "id": 10,
+      "number": 10,
+      "team": "home",
+      "role": "W",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 72,
+      "y": 48,
+      "id": 11,
+      "number": 11,
+      "team": "home",
+      "role": "W",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 100,
+      "y": 34,
+      "id": 101,
+      "number": 1,
+      "team": "away",
+      "role": "GK",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 82,
+      "y": 28,
+      "id": 102,
+      "number": 2,
+      "team": "away",
+      "role": "CB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 82,
+      "y": 40,
+      "id": 103,
+      "number": 3,
+      "team": "away",
+      "role": "CB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 45,
+      "y": 26,
+      "id": 104,
+      "number": 4,
+      "team": "away",
+      "role": "CM",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 92,
+      "y": 14,
+      "id": 105,
+      "number": 5,
+      "team": "away",
+      "role": "FB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 51,
+      "y": 36.2,
+      "id": 106,
+      "number": 6,
+      "team": "away",
+      "role": "CM",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 92,
+      "y": 54,
+      "id": 107,
+      "number": 7,
+      "team": "away",
+      "role": "FB",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 62,
+      "y": 24,
+      "id": 108,
+      "number": 8,
+      "team": "away",
+      "role": "CM",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 86,
+      "y": 20,
+      "id": 109,
+      "number": 9,
+      "team": "away",
+      "role": "W",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 86,
+      "y": 48,
+      "id": 110,
+      "number": 10,
+      "team": "away",
+      "role": "W",
+      "vx": 0,
+      "vy": 0
+     },
+     {
+      "x": 94,
+      "y": 34,
+      "id": 111,
+      "number": 11,
+      "team": "away",
+      "role": "ST",
+      "vx": 0,
+      "vy": 0
+     }
+    ],
+    "ball": {
+     "x": 52,
+     "y": 34
+    },
+    "focusId": 6,
+    "minute": "Not provided",
+    "score": "Not provided",
+    "insight": "Home #6 is the ball carrier. The central decision is whether to turn away from the right-shoulder press, bounce back to home #4, or use home #8 as a third-player option."
+   },
+   "plans": [
+    {
+     "id": "plan-bounce-to-4",
+     "title": "Bounce back to home #4, then find home #8",
+     "summary": "Home #6 uses home #4 as a safe bounce option away from the right-shoulder press. Home #8 moves to a clearer ahead angle, and home #4 only plays into him after that run is set. The pass to #8 is lane-guarded; if the lane is blocked, this draft expects #4 to recycle rather than force it.",
+     "steps": [
+      {
+       "id": "p1-s1",
+       "actorId": 8,
+       "kind": "move",
+       "target": {
+        "x": 66,
+        "y": 26
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 4,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p1-s2",
+       "actorId": 6,
+       "kind": "pass",
+       "target": {
+        "x": 44,
+        "y": 30
+       },
+       "targetId": 4,
+       "start": 0,
+       "end": 2,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p1-s3",
+       "actorId": 4,
+       "kind": "pass",
+       "target": {
+        "x": 66,
+        "y": 26
+       },
+       "targetId": 8,
+       "start": 0,
+       "end": 6,
+       "after": "p1-s1",
+       "condition": "lane_open",
+       "radius": 1.5
+      },
+      {
+       "id": "p1-s4",
+       "actorId": 6,
+       "kind": "move",
+       "target": {
+        "x": 58,
+        "y": 40
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 6,
+       "after": "p1-s2",
+       "condition": "always",
+       "radius": 0
+      }
+     ]
+    },
+    {
+     "id": "plan-turn-away",
+     "title": "Turn away from the press and carry into left-central space",
+     "summary": "Home #6 turns away from the right-shoulder press and carries into left-central space. Home #8 moves to a clearer receiving angle, and home #6 passes to him only if the lane opens. This contrast highlights the risk that the presser can win the ball during the turn or carry.",
+     "steps": [
+      {
+       "id": "p2-s1",
+       "actorId": 8,
+       "kind": "move",
+       "target": {
+        "x": 66,
+        "y": 22
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 4,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p2-s2",
+       "actorId": 6,
+       "kind": "carry",
+       "target": {
+        "x": 58,
+        "y": 30
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 4,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p2-s3",
+       "actorId": 6,
+       "kind": "pass",
+       "target": {
+        "x": 66,
+        "y": 22
+       },
+       "targetId": 8,
+       "start": 0,
+       "end": 7,
+       "after": "p2-s2",
+       "condition": "lane_open",
+       "radius": 1.5
+      },
+      {
+       "id": "p2-s4",
+       "actorId": 4,
+       "kind": "move",
+       "target": {
+        "x": 50,
+        "y": 24
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 7,
+       "after": "p2-s2",
+       "condition": "always",
+       "radius": 0
+      }
+     ]
+    },
+    {
+     "id": "plan-third-player",
+     "title": "Third-player combination through home #4 and home #8",
+     "summary": "Home #6 bounces to home #4, home #4 plays into home #8 after #8’s supporting run, and home #8 looks for home #10 as the third player. This rehearses moving the ball through a bounce to change the angle rather than forcing the first forward pass. The final pass to #10 is lane-guarded.",
+     "steps": [
+      {
+       "id": "p3-s1",
+       "actorId": 8,
+       "kind": "move",
+       "target": {
+        "x": 64,
+        "y": 30
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 3,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p3-s2",
+       "actorId": 10,
+       "kind": "move",
+       "target": {
+        "x": 74,
+        "y": 26
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 5,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p3-s3",
+       "actorId": 6,
+       "kind": "pass",
+       "target": {
+        "x": 44,
+        "y": 30
+       },
+       "targetId": 4,
+       "start": 0,
+       "end": 2,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p3-s4",
+       "actorId": 4,
+       "kind": "pass",
+       "target": {
+        "x": 64,
+        "y": 30
+       },
+       "targetId": 8,
+       "start": 0,
+       "end": 5,
+       "after": "p3-s1",
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "p3-s5",
+       "actorId": 8,
+       "kind": "pass",
+       "target": {
+        "x": 74,
+        "y": 26
+       },
+       "targetId": 10,
+       "start": 0,
+       "end": 8,
+       "after": "p3-s2",
+       "condition": "lane_open",
+       "radius": 2
+      },
+      {
+       "id": "p3-s6",
+       "actorId": 10,
+       "kind": "carry",
+       "target": {
+        "x": 80,
+        "y": 28
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 10,
+       "after": "p3-s5",
+       "condition": "always",
+       "radius": 0
+      }
+     ]
+    }
+   ],
+   "opponents": [
+    {
+     "id": "opp-press-cover",
+     "title": "Press from right shoulder with central cover",
+     "summary": "Away #6 presses the ball from home #6’s right shoulder, away #4 and away #8 mark the immediate bounce and ahead options, and away #2 steps across to cover the central drop. This is a plausible pressure-and-cover picture, not a guaranteed trap.",
+     "steps": [
+      {
+       "id": "o1-s1",
+       "actorId": 106,
+       "kind": "press",
+       "target": {
+        "x": 52,
+        "y": 34
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 4,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "o1-s2",
+       "actorId": 104,
+       "kind": "mark",
+       "target": {
+        "x": 44,
+        "y": 30
+       },
+       "targetId": 4,
+       "start": 0,
+       "end": 6,
+       "after": null,
+       "condition": "always",
+       "radius": 1.5
+      },
+      {
+       "id": "o1-s3",
+       "actorId": 108,
+       "kind": "mark",
+       "target": {
+        "x": 64,
+        "y": 28
+       },
+       "targetId": 8,
+       "start": 0,
+       "end": 6,
+       "after": null,
+       "condition": "always",
+       "radius": 1.5
+      },
+      {
+       "id": "o1-s4",
+       "actorId": 102,
+       "kind": "move",
+       "target": {
+        "x": 60,
+        "y": 32
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 4,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      }
+     ]
+    },
+    {
+     "id": "opp-cut-options",
+     "title": "Squeeze the bounce and ahead options",
+     "summary": "Away #6 presses on the right shoulder while away #4 and away #8 stay tight to home #4 and home #8. Away #2 shifts into a covering position to discourage the bounce and make the central turn less comfortable.",
+     "steps": [
+      {
+       "id": "o2-s1",
+       "actorId": 106,
+       "kind": "press",
+       "target": {
+        "x": 52,
+        "y": 34
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 3,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "o2-s2",
+       "actorId": 104,
+       "kind": "mark",
+       "target": {
+        "x": 44,
+        "y": 30
+       },
+       "targetId": 4,
+       "start": 0,
+       "end": 5,
+       "after": null,
+       "condition": "always",
+       "radius": 1.2
+      },
+      {
+       "id": "o2-s3",
+       "actorId": 108,
+       "kind": "mark",
+       "target": {
+        "x": 64,
+        "y": 28
+       },
+       "targetId": 8,
+       "start": 0,
+       "end": 5,
+       "after": null,
+       "condition": "always",
+       "radius": 1.2
+      },
+      {
+       "id": "o2-s4",
+       "actorId": 102,
+       "kind": "move",
+       "target": {
+        "x": 48,
+        "y": 28
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 5,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      }
+     ]
+    },
+    {
+     "id": "opp-second-pressure",
+     "title": "Delay, then step into the turn",
+     "summary": "Away #6 presses briefly to delay home #6, away #2 moves into central space to meet a turn, and away #4 and away #8 track the nearest support options. This gives the coach a contrasting defensive picture where the first presser is supported.",
+     "steps": [
+      {
+       "id": "o3-s1",
+       "actorId": 106,
+       "kind": "press",
+       "target": {
+        "x": 52,
+        "y": 34
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 2,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      },
+      {
+       "id": "o3-s2",
+       "actorId": 104,
+       "kind": "mark",
+       "target": {
+        "x": 44,
+        "y": 30
+       },
+       "targetId": 4,
+       "start": 0,
+       "end": 5,
+       "after": null,
+       "condition": "always",
+       "radius": 1.4
+      },
+      {
+       "id": "o3-s3",
+       "actorId": 108,
+       "kind": "mark",
+       "target": {
+        "x": 64,
+        "y": 28
+       },
+       "targetId": 8,
+       "start": 0,
+       "end": 5,
+       "after": null,
+       "condition": "always",
+       "radius": 1.4
+      },
+      {
+       "id": "o3-s4",
+       "actorId": 102,
+       "kind": "move",
+       "target": {
+        "x": 62,
+        "y": 32
+       },
+       "targetId": null,
+       "start": 0,
+       "end": 5,
+       "after": null,
+       "condition": "always",
+       "radius": 0
+      }
+     ]
+    }
+   ]
+  },
+  "constraints": [],
+  "resources": {
+   "outfieldPlayers": 6,
+   "goalkeepers": 0,
+   "minutes": 12,
+   "area": "Central midfield around x=52, y=34; local retention practice area"
+  },
+  "meta": {
+   "provider": "DeepSeek API",
+   "model": "deepseek-flash",
+   "generatedAt": "2026-11-30T18:18:12.725Z",
+   "elapsedMs": 63231,
+   "requestId": "a240f319-14ce-4c92-a556-423fcc638284",
+   "usage": {
+    "inputTokens": 4081,
+    "outputTokens": 12697,
+    "cachedInputTokens": 3840,
+    "reasoningTokens": 9201,
+    "requests": 1
+   },
+   "attempts": [
+    {
+     "mode": "reasoning",
+     "ms": 63226,
+     "finishReason": "stop"
+    }
+   ]
+  }
+ }
+}

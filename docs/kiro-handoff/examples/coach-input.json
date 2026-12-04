@@ -1,0 +1,58 @@
+{
+  "prompt": "Our #7 cuts inside and shoots without looking up. Help him recognise when to cross to #9, combine with #2, or keep carrying. Use the starting positions on the board. We have 8 outfield players, 1 goalkeeper and 15 minutes for a practice in the right half.",
+  "purpose": "match-preparation",
+  "conversation": [],
+  "board": {
+    "players": [
+      {
+        "id": 7,
+        "number": 7,
+        "team": "home",
+        "role": "W",
+        "x": 78,
+        "y": 56
+      },
+      {
+        "id": 9,
+        "number": 9,
+        "team": "home",
+        "role": "ST",
+        "x": 90,
+        "y": 30
+      },
+      {
+        "id": 2,
+        "number": 2,
+        "team": "home",
+        "role": "FB",
+        "x": 65,
+        "y": 55
+      },
+      {
+        "id": 103,
+        "number": 3,
+        "team": "away",
+        "role": "FB",
+        "x": 83,
+        "y": 50
+      },
+      {
+        "id": 105,
+        "number": 5,
+        "team": "away",
+        "role": "CB",
+        "x": 92,
+        "y": 38
+      },
+      {
+        "id": 106,
+        "number": 6,
+        "team": "away",
+        "role": "CM",
+        "x": 75,
+        "y": 39
+      }
+    ],
+    "focusId": 7
+  }
+}

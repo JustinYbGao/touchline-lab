@@ -1,0 +1,386 @@
+{
+  "reviewDate": "2026-11-28",
+  "author": "Codex review; synthetic, no model calls",
+  "session": {
+    "title": "Pass test",
+    "brief": "A session for core tests.",
+    "facts": [
+      "Home starts with the ball"
+    ],
+    "assumptions": [
+      "Other positions are synthetic"
+    ],
+    "limitations": [
+      "One possession only"
+    ],
+    "objective": "chance",
+    "scene": {
+      "id": "test",
+      "title": "Test scene",
+      "subtitle": "Test",
+      "description": "Synthetic positions",
+      "source": "synthetic",
+      "sourceLabel": "Test positions",
+      "players": [
+        {
+          "id": 1,
+          "number": 1,
+          "team": "home",
+          "role": "GK",
+          "x": 20,
+          "y": 10,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "id": 2,
+          "number": 2,
+          "team": "home",
+          "role": "W",
+          "x": 20,
+          "y": 20
+        },
+        {
+          "id": 3,
+          "number": 3,
+          "team": "home",
+          "role": "CM",
+          "x": 30,
+          "y": 20
+        },
+        {
+          "id": 4,
+          "number": 4,
+          "team": "home",
+          "role": "ST",
+          "x": 39,
+          "y": 20
+        },
+        {
+          "id": 5,
+          "number": 5,
+          "team": "home",
+          "role": "CB",
+          "x": 7,
+          "y": 39
+        },
+        {
+          "id": 6,
+          "number": 6,
+          "team": "home",
+          "role": "CB",
+          "x": 9,
+          "y": 39
+        },
+        {
+          "id": 7,
+          "number": 7,
+          "team": "home",
+          "role": "CB",
+          "x": 11,
+          "y": 39
+        },
+        {
+          "id": 8,
+          "number": 8,
+          "team": "home",
+          "role": "CB",
+          "x": 13,
+          "y": 39
+        },
+        {
+          "id": 9,
+          "number": 9,
+          "team": "home",
+          "role": "CB",
+          "x": 15,
+          "y": 39
+        },
+        {
+          "id": 10,
+          "number": 10,
+          "team": "home",
+          "role": "CB",
+          "x": 17,
+          "y": 39
+        },
+        {
+          "id": 11,
+          "number": 11,
+          "team": "home",
+          "role": "CB",
+          "x": 19,
+          "y": 39
+        },
+        {
+          "id": 12,
+          "number": 1,
+          "team": "away",
+          "role": "GK",
+          "x": 103,
+          "y": 45
+        },
+        {
+          "id": 13,
+          "number": 2,
+          "team": "away",
+          "role": "FB",
+          "x": 25,
+          "y": 22.4
+        },
+        {
+          "id": 14,
+          "number": 3,
+          "team": "away",
+          "role": "CB",
+          "x": 48,
+          "y": 46
+        },
+        {
+          "id": 15,
+          "number": 4,
+          "team": "away",
+          "role": "CB",
+          "x": 51,
+          "y": 46
+        },
+        {
+          "id": 16,
+          "number": 5,
+          "team": "away",
+          "role": "CB",
+          "x": 54,
+          "y": 46
+        },
+        {
+          "id": 17,
+          "number": 6,
+          "team": "away",
+          "role": "CB",
+          "x": 57,
+          "y": 46
+        },
+        {
+          "id": 18,
+          "number": 7,
+          "team": "away",
+          "role": "CB",
+          "x": 60,
+          "y": 46
+        },
+        {
+          "id": 19,
+          "number": 8,
+          "team": "away",
+          "role": "CB",
+          "x": 63,
+          "y": 46
+        },
+        {
+          "id": 20,
+          "number": 9,
+          "team": "away",
+          "role": "CB",
+          "x": 66,
+          "y": 46
+        },
+        {
+          "id": 21,
+          "number": 10,
+          "team": "away",
+          "role": "CB",
+          "x": 69,
+          "y": 46
+        },
+        {
+          "id": 22,
+          "number": 11,
+          "team": "away",
+          "role": "CB",
+          "x": 72,
+          "y": 46
+        }
+      ],
+      "ball": {
+        "x": 20,
+        "y": 10
+      },
+      "focusId": 1,
+      "minute": "12",
+      "score": "0–0",
+      "insight": "Test ball progression"
+    },
+    "plans": [
+      {
+        "id": "keeper-release",
+        "title": "keeper-release",
+        "summary": "Test fixture keeper-release",
+        "steps": [
+          {
+            "id": "carry",
+            "actorId": 1,
+            "kind": "carry",
+            "target": {
+              "x": 40,
+              "y": 10
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 4.2,
+            "after": null,
+            "condition": "always",
+            "radius": 2
+          },
+          {
+            "id": "release",
+            "actorId": 1,
+            "kind": "pass",
+            "target": {
+              "x": 30,
+              "y": 20
+            },
+            "targetId": 3,
+            "start": 0,
+            "end": 10,
+            "after": "carry",
+            "condition": "always",
+            "radius": 2
+          }
+        ]
+      },
+      {
+        "id": "safe",
+        "title": "safe",
+        "summary": "Test fixture safe",
+        "steps": [
+          {
+            "id": "shield",
+            "actorId": 2,
+            "kind": "hold",
+            "target": {
+              "x": 20,
+              "y": 20
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 2,
+            "after": null,
+            "condition": "always",
+            "radius": 2
+          }
+        ]
+      }
+    ],
+    "opponents": [
+      {
+        "id": "watch",
+        "title": "watch",
+        "summary": "Test fixture watch",
+        "steps": [
+          {
+            "id": "stay",
+            "actorId": 13,
+            "kind": "hold",
+            "target": {
+              "x": 20,
+              "y": 20
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 2,
+            "after": null,
+            "condition": "always",
+            "radius": 2
+          }
+        ]
+      },
+      {
+        "id": "hunt",
+        "title": "hunt",
+        "summary": "Test fixture hunt",
+        "steps": [
+          {
+            "id": "rush",
+            "actorId": 13,
+            "kind": "press",
+            "target": {
+              "x": 20,
+              "y": 20
+            },
+            "targetId": null,
+            "start": 0,
+            "end": 2,
+            "after": null,
+            "condition": "always",
+            "radius": 2
+          }
+        ]
+      }
+    ]
+  },
+  "planId": "keeper-release",
+  "condition": {
+    "opponentId": "watch",
+    "reaction": 0,
+    "pace": 1,
+    "passError": 0,
+    "seed": 5
+  },
+  "observed": {
+    "distance": 20,
+    "bound": 4.5,
+    "end": 4.2,
+    "original": [
+      {
+        "id": "carry",
+        "status": "completed",
+        "blocker": "none",
+        "endedAt": 4.2
+      },
+      {
+        "id": "release",
+        "status": "completed",
+        "blocker": "none",
+        "endedAt": 4.791
+      }
+    ],
+    "findings": [
+      {
+        "kind": "impossible",
+        "code": "window-too-short",
+        "planId": "keeper-release",
+        "stepId": "carry",
+        "message": "Step \"carry\" (home #1 carry, window 0-4.2 s) cannot reach (40, 10) in time: it is 20.0 m from home #1's starting position, and even at the engine's fastest movement (5 m/s, 4.65 m/s² acceleration, no braking) that takes at least 4.5 s, but the window closes at 4.2 s. This holds whatever the opponents do. The 1 step(s) that depend on it (\"release\") can therefore never run."
+      }
+    ]
+  },
+  "generationRejection": "A program cannot execute as written. Step \"carry\" (home #1 carry, window 0-4.2 s) cannot reach (40, 10) in time: it is 20.0 m from home #1's starting position, and even at the engine's fastest movement (5 m/s, 4.65 m/s² acceleration, no braking) that takes at least 4.5 s, but the window closes at 4.2 s. This holds whatever the opponents do. The 1 step(s) that depend on it (\"release\") can therefore never run. Fix the timing: lengthen the window, start the run earlier, or choose a nearer target. Do not change player positions or opponent programs, and keep deliberate holds and guarded branches.",
+  "original": {
+    "outcome": "retained",
+    "turnover": false,
+    "execution": [
+      {
+        "stepId": "carry",
+        "actorId": 1,
+        "kind": "carry",
+        "status": "completed",
+        "blocker": "none",
+        "startedAt": 0,
+        "endedAt": 4.2
+      },
+      {
+        "stepId": "release",
+        "actorId": 1,
+        "kind": "pass",
+        "status": "completed",
+        "blocker": "none",
+        "startedAt": 4.2,
+        "endedAt": 4.791
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/ai/diagnostics.ts": "d0c2b50101a02a0e4c25c3f3a88f7d3f2d07006e999a3fb7ba061d3cefb10aa2",
+    "src/ai/simulation.ts": "9bc696e5844e7b8ea8fd36d526534cf10870419731147463394e001e2873d4a5"
+  }
+}
