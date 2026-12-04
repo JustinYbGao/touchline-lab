@@ -22,6 +22,6 @@ There is no professional coach validation. AI advice and drills remain proposals
 
 ## Publication status
 
-The owner authorized public MIT source publication and the candidate deployment on December 3, 2026. The public repository is https://github.com/JustinYbGao/touchline-lab and the existing judge application has been updated. Hosted JavaScript and CSS match the locally verified candidate byte for byte. The video file is complete; its YouTube upload and final Devpost submission are still pending. Judge credentials and production model limits are unchanged.
+The owner authorized public MIT source publication and the candidate deployment on December 3, 2026. The public repository is https://github.com/JustinYbGao/touchline-lab and the existing judge application has been updated. Hosted JavaScript and CSS match the locally verified candidate byte for byte. The owner supplied the uploaded video at https://youtu.be/l5H8PXBFZbU. An unauthenticated metadata check on December 4 reported public visibility, 140 seconds, 1080p and audio formats. Final Devpost submission is still pending. Judge credentials and production model limits are unchanged.
 
 See the adjacent release-check record in the delivery kit for checks actually run on the final prepared artifacts.

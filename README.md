@@ -12,6 +12,8 @@ See the [release verification record](docs/PUBLICATION.md) for what was checked 
 
 ## Try it
 
+[Watch the 2-minute-20-second demo](https://youtu.be/l5H8PXBFZbU)
+
 [Judge application](https://touchline.justinybgao.com/) — judge credentials are supplied privately in the Devpost submission.
 
 Start with **Try a complete example** to inspect a labelled recorded case. It includes model-generated material and reproducible simulation evidence; opening it does not make a fresh model call. Or start a new analysis with a written description and the draggable board. The interface is in English; inputs can be in English or Chinese.

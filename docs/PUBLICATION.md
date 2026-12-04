@@ -1,6 +1,6 @@
 # Publication and deployment — December 3, 2026
 
-The owner explicitly approved public source publication under MIT, Copyright 2026 Yubin Gao, and updating the existing judge site. The video is supplied as a file for the owner to upload; it has not been submitted to YouTube or Devpost by this preparation.
+The owner explicitly approved public source publication under MIT, Copyright 2026 Yubin Gao, and updating the existing judge site. The owner uploaded the video to YouTube on December 4: https://youtu.be/l5H8PXBFZbU. An unauthenticated metadata check reported public visibility, 140 seconds, 1080p and audio formats. Final Devpost submission has not been verified.
 
 ## Public source
 
@@ -35,6 +35,6 @@ The final MP4 is 140.03 seconds, 1920×1080 H.264 with AAC English neural narrat
 
 ## Still to do
 
-The owner uploads the video publicly to YouTube, pastes the public video URL into Devpost, adds the existing password only to the private judge-access field, and submits the Frankenstein entry. No claim of final Devpost submission is made here.
+The owner pastes the uploaded video URL into Devpost, adds the existing password only to the private judge-access field, and submits the Frankenstein entry. No claim of final Devpost submission is made here.
 
 New-model generation reliability and professional coaching effectiveness are not established by these release checks. See `SUBMISSION_VERIFICATION.md` for the incomplete live acceptance and the simulator's limits.
