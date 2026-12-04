@@ -6,7 +6,7 @@ Prepared December 3, 2026. This document distinguishes the candidate from the ex
 
 The application recording uses the December 2 judge candidate. The runtime source matches the candidate archive with SHA-256 `c336963b90785c54e2b48e8fab52ad440c4af5a121b0cb8270e550588d8b720f`.
 
-The public-source candidate also includes QA scripts, curated regression fixtures, root `.kiro/` files, documentation and a proposed MIT license. It omits secrets, dependencies, build outputs, Metrica data, old release archives and raw private development evidence. Its packaging-only Metrica check reflects the deliberate absence of the source data as well as its absence from the image. Runtime application code is unchanged.
+The public-source candidate also includes QA scripts, curated regression fixtures, root `.kiro/` files, documentation and the owner-approved MIT license. It omits secrets, dependencies, build outputs, Metrica data, old release archives and raw private development evidence. Its packaging-only Metrica check reflects the deliberate absence of the source data as well as its absence from the image. Runtime application code is unchanged.
 
 ## Demonstrated behavior
 
@@ -22,6 +22,6 @@ There is no professional coach validation. AI advice and drills remain proposals
 
 ## Publication status
 
-The public repository, final video URL and update of the existing hosted build must be completed before claiming that all submission links show this candidate. This preparation does not publish source, expose judge credentials or change production model limits.
+The owner authorized public MIT source publication and the candidate deployment on December 3, 2026. The public repository is https://github.com/JustinYbGao/touchline-lab and the existing judge application has been updated. Hosted JavaScript and CSS match the locally verified candidate byte for byte. The video file is complete; its YouTube upload and final Devpost submission are still pending. Judge credentials and production model limits are unchanged.
 
 See the adjacent release-check record in the delivery kit for checks actually run on the final prepared artifacts.

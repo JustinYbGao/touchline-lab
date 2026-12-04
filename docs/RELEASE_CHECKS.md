@@ -7,6 +7,7 @@
 - Runtime source matches the December 2 candidate archive, SHA-256 `c336963b90785c54e2b48e8fab52ad440c4af5a121b0cb8270e550588d8b720f`.
 - The source keeps `.kiro/`, the English README, MIT license, QA scripts and required regression fixtures.
 - It excludes the real environment file, private judge credentials, dependencies, build products, Metrica data and old release archives. The local provider key and actual judge password were checked against the staged files without printing them; neither was present.
+- The initial full-source whitespace check reports inherited whitespace in the two original font license files and two QA files; those originals were retained. The remaining imported files and new submission documentation passed the check.
 - The owner approved publication under MIT, Copyright 2026 Yubin Gao, and updating the existing judge site.
 
 ## Video
@@ -15,7 +16,7 @@
 - Duration: **140.4 seconds**, under three minutes.
 - H.264, **1920 × 1080**, 30 fps, yuv420p; AAC narration at 48 kHz.
 - Full file decoded successfully with no reported decoder errors.
-- Audio is present in all nine chapters. Measured peak is below full scale; narration loudness was normalized. English subtitles are burned in, with a separate 32-cue SRT file; all cue times are in bounds and do not overlap.
+- Audio is present in all nine chapters. Measured peak is below full scale; narration loudness was normalized. English subtitles are burned in, with a separate 28-cue SRT file; all cue times are in bounds and do not overlap.
 - Opening, interface, replay, testing connection, facts/advice, practice, Kiro attribution and ending frames were inspected. This is frame inspection and technical audio verification, not professional narration review.
 - The app capture verified a changed player position and a new test worker job, including progress, delivered completion and the resulting UI state. No page errors occurred and no AI generation request was attempted.
 - AI-generated material in the recording is explicitly a saved example. There is no newly generated revision in the video.

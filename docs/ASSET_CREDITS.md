@@ -18,4 +18,4 @@ The project's MIT license does not replace these third-party licenses. Package l
 - No third-party music, broadcast footage or club logos are included.
 - The video labels the saved AI example. Its test-suite run is a new local computation, with worker completion verified. The recording does not generate a new AI scenario, revision, brief or practice.
 
-The video and public source are prepared locally. Uploading the video and publishing the source are separate final steps.
+The source has been published with the owner’s approval. The final video is prepared locally for the owner to upload.

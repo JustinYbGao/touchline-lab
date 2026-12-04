@@ -2,9 +2,13 @@
 
 **Give AI football advice a failing test.**
 
+![Touchline Lab — football meets software testing](docs/submission-assets/cover.png)
+
 Touchline Lab combines AI-generated tactical programs, a short football simulator, and property-based counterexample search. A coach can describe a moment, position the players, compare options against the same defensive conditions, replay a failure, and turn the evidence into a practice.
 
 Built for the **Frankenstein** category of Kiroween 2026.
+
+See the [release verification record](docs/PUBLICATION.md) for what was checked on the hosted candidate.
 
 ## Try it
 
@@ -53,6 +57,14 @@ npm run build:server
 Opt-in live-model diagnostics are separate from ordinary tests and incur provider charges when explicitly enabled. A successful test command does not establish football quality or coaching effectiveness.
 
 Production uses the built Node server, which hosts both the frontend and model endpoints. A static-only deployment cannot serve the model routes. See `docs/DEPLOYMENT_PLAN.md` and the templates in `deploy/` for HTTPS proxying, Basic authentication and environment configuration. Production usage thresholds are soft and held in memory; they are not an account-wide spending cap.
+
+## See the workflow
+
+| Replay a failing tactical test | Turn the evidence into a practice |
+| --- | --- |
+| ![Counterexample replay](docs/submission-assets/counterexample.png) | ![Practice setup and coach cues](docs/submission-assets/practice.png) |
+
+These screenshots show a labelled recorded AI case. The test suite executes locally; opening the case does not generate new model output.
 
 ## What makes it Frankenstein
 
