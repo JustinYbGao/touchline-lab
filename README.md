@@ -86,7 +86,7 @@ The app keeps reasoning mode as its default. It makes no general speed claim bas
 
 See the English [Kiro development narrative](docs/KIRO_USAGE.md) and [submission verification notes](docs/SUBMISSION_VERIFICATION.md).
 
-An initial Codex-assisted prototype was continued in Kiro. Kiro implemented explicit original-input regression, constraint propagation for revisions, workflow and print refinements, provider accounting and diagnostics, the program-generated facts card, and release preparation. Codex's review and deployment work are attributed separately.
+An initial prototype was continued in Kiro. Kiro implemented explicit original-input regression, constraint propagation for revisions, workflow and print refinements, provider accounting and diagnostics, the program-generated facts card, and release preparation. Independent AI review, acceptance and deployment work are recorded separately.
 
 The repository retains the inherited specifications in `.kiro/specs/touchline-lab/`, project guidance in `.kiro/steering/`, and the dated implementation record in `docs/kiro-work-log.md`. Their provenance is preserved; this is not a claim that Kiro authored the initial prototype or every specification.
 

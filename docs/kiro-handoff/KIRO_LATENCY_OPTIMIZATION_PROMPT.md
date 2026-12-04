@@ -8,7 +8,7 @@
 
 - 这是已有功能并且已经上线的应用，入口为 `src/coach/Workbench.tsx`。
 - 线上地址：`https://touchline.justinybgao.com/`。它已经部署在现有腾讯云香港 Ubuntu 主机，Docker、Caddy、HTTPS、密码保护和真实长请求都已验证。
-- 旧交接文档中“尚未部署”“等待 DNS”“未构建镜像”等文字属于历史状态。当前发布事实以 `docs/evidence/codex/2026-11-29-deployment.md` 为准，不要重复部署准备任务。
+- 旧交接文档中“尚未部署”“等待 DNS”“未构建镜像”等文字属于历史状态。当前发布事实以 `docs/evidence/independent-review/2026-11-29-deployment.md` 为准，不要重复部署准备任务。
 - 已发布包 SHA-256：`1b94af30b0481159c7c5aa90ac20f504cc91e98124b4a4985f9dfeb34cb1ca1a`。保留这份包及其校验文件，后续候选使用独立文件名。
 - 上一轮本地基线为 289 项通过、4 项按需诊断跳过，构建通过。这是历史结果，你开始时需要自己取得当前基线。
 - 工作区有很多原有未提交修改。先看 `git status`，保留这些修改；不 reset、不 checkout 恢复文件、不重写原有功能。
@@ -19,10 +19,10 @@
 
 最新实测证据：
 
-1. `docs/evidence/codex/2026-11-29-deployment.md`
-2. `docs/evidence/codex/2026-11-29-live-acceptance.json`
-3. `docs/evidence/codex/2026-11-29-provider-receipts.json`
-4. `docs/evidence/codex/2026-11-29-live-case.json`
+1. `docs/evidence/independent-review/2026-11-29-deployment.md`
+2. `docs/evidence/independent-review/2026-11-29-live-acceptance.json`
+3. `docs/evidence/independent-review/2026-11-29-provider-receipts.json`
+4. `docs/evidence/independent-review/2026-11-29-live-case.json`
 
 实现入口：
 

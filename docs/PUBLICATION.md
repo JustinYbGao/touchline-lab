@@ -31,7 +31,7 @@ The configured model mode remains reasoning. The 6-per-minute throttle, 12-provi
 - With TLS SNI explicitly pinned to the real hostname, an unknown HTTP Host received a **200 with an empty body from Caddy**, not the application. The initial targeted assertion expected only explicit rejection codes and failed; its record was retained. The final assertion also accepts an empty response and records its status and length. No proxy rule was changed to make a check pass.
 - The server's post-update logs contained **zero model attempts and zero provider usage receipts** at final inspection. The independent site browser check intercepted all generation POSTs. No new paid model experiment was run.
 
-The final MP4 is 140.4 seconds, 1920×1080 H.264 with AAC English neural narration and 28 timed subtitle cues. Its complete audio and video streams decoded without reported errors. The delivery kit includes the SRT, upload text, covers, screenshots and a PDF printed from the recorded practice on the live site.
+The final MP4 is 140.03 seconds, 1920×1080 H.264 with AAC English neural narration and 28 timed subtitle cues. Its complete audio and video streams decoded without reported errors. The delivery kit includes the SRT, upload text, covers, screenshots and a PDF printed from the recorded practice on the live site.
 
 ## Still to do
 

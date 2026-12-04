@@ -1,6 +1,6 @@
 # Judge release preparation review — 2026-11-28
 
-Codex review of Kiro's 271-test handoff. This is not another Kiro implementation record. No application source or deployment configuration was changed by this review; no model call, image build, resource creation or deployment was performed.
+Independent AI review of Kiro's 271-test handoff. This is not another Kiro implementation record. No application source or deployment configuration was changed by this review; no model call, image build, resource creation or deployment was performed.
 
 ## Verified
 

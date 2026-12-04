@@ -1,10 +1,10 @@
 # Kiro work log
 
-Entries record work Kiro actually performed in this checkout. The Codex handoff baseline is not counted as Kiro work.
+Entries record work Kiro actually performed in this checkout. This public copy uses role descriptions for earlier development and independent AI review; original development records remain archived separately. Private archive path labels are generalized in this snapshot; unbundled records are archival references, while runnable fixtures are included under `docs/kiro-handoff/review-evidence/`. The inherited handoff baseline is not counted as Kiro work.
 
 ## 2026-11-25 — Task 5: original-input regression and typed revision constraints
 
-Baseline before changes (run by Kiro): `npm test` 18 files / 189 tests passed; `npm run build` succeeded (existing >500 kB chunk advisory). Working tree already held uncommitted Codex changes; they were kept.
+Baseline before changes (run by Kiro): `npm test` 18 files / 189 tests passed; `npm run build` succeeded (existing >500 kB chunk advisory). Working tree already held uncommitted prototype changes; they were kept.
 
 Changes
 - `src/coach/constraints.ts` (new): `planConstraintViolations`, extracted from `buildCoachAnalysis` with identical behaviour.
@@ -21,7 +21,7 @@ Not done: no live model call was made, so constrained generation by the real pro
 
 ## 2026-11-25 — Frontend refresh and integration (phases A–D, partial)
 
-Inherited: the React/SVG prototype, executor, server and `.kiro` specs were prepared by Codex. Kiro added task 5 (above) and the frontend/integration changes below.
+Inherited: the React/SVG prototype, executor, server and `.kiro` specs were prepared during the initial AI-assisted prototyping stage. Kiro added task 5 (above) and the frontend/integration changes below.
 
 Fresh baseline before this phase (Kiro ran it): `npm test` 19 files / 203 tests passed, `npm run build` succeeded, existing >500 kB chunk advisory unchanged.
 
@@ -52,7 +52,7 @@ Not done / unverified
 
 ## 2026-11-26 — Acceptance, decision quality, typed-constraint path, deployment preparation
 
-Attribution: the prototype, specifications and the 2026-11-26 review (`docs/kiro-handoff/REVIEW_2026-11-26.md`) are Codex work. Everything below was done by Kiro in this checkout. The review's own test run is not counted here.
+Attribution: the prototype and specifications were inherited; the 2026-11-26 review (`docs/kiro-handoff/REVIEW_2026-11-26.md`) was independent AI review, not additional Kiro implementation. Everything below was done by Kiro in this checkout. The review's own test run is not counted here.
 
 ### Status
 
@@ -68,7 +68,7 @@ State at this milestone (Kiro-run): `npm test` 20 files passed + 3 on-demand dia
 
 Method: `qa/diagnose-case.test.ts` and `qa/dead-time.test.ts` on exported cases (fixed input: first opponent, reaction 0, pace 1, pass error 0, seed 5).
 
-- **Recorded right-wing example, active revision** (`public/data/player-development-example.json`, Codex-era data, left unchanged). Option 1 "Low cross to the near-post zone": 43 shots, 29 turnovers of 72. Its failures all happen at step `p1s5` (#7 pass to #9, released 3.0 s) intercepted by away #3 at 3.8 s. Against the opponent program where #3 holds and #2 marks #9 it made 23 shots in 24; against the two programs in which #3 marks #9, 27 of 47 passes were intercepted, and a defender was within 1 m of the pass line at release in all of those runs (the nearest-defender distance did not separate the successful runs from the intercepted ones, so timing matters too). Option 2 "Pass back and overlap": step `p2s5` (#10 pass to #2) waits 2.1 s after #10 received at 1.5 s (`start` 3.6 s), the pass is intercepted at 3.6 s by away #6. Option 3 "Inside cut": step `p3s2` carries #7 from (84,55) toward (91,48) past away #5 at (87,51), 0.7 m from the line; tackled at 1.3 s. The option title says "only if the lane is open" but its stored program has `always` guards, so the program does not implement its title.
+- **Recorded right-wing example, active revision** (`public/data/player-development-example.json`, early-prototype data, left unchanged). Option 1 "Low cross to the near-post zone": 43 shots, 29 turnovers of 72. Its failures all happen at step `p1s5` (#7 pass to #9, released 3.0 s) intercepted by away #3 at 3.8 s. Against the opponent program where #3 holds and #2 marks #9 it made 23 shots in 24; against the two programs in which #3 marks #9, 27 of 47 passes were intercepted, and a defender was within 1 m of the pass line at release in all of those runs (the nearest-defender distance did not separate the successful runs from the intercepted ones, so timing matters too). Option 2 "Pass back and overlap": step `p2s5` (#10 pass to #2) waits 2.1 s after #10 received at 1.5 s (`start` 3.6 s), the pass is intercepted at 3.6 s by away #6. Option 3 "Inside cut": step `p3s2` carries #7 from (84,55) toward (91,48) past away #5 at (87,51), 0.7 m from the line; tackled at 1.3 s. The option title says "only if the lane is open" but its stored program has `always` guards, so the program does not implement its title.
 - **Live central midfielder, before prompt change** (`central-midfielder-live-2026-11-26-v1-before-prompt-change.json`): options 1 and 2 lost the ball in 72/72; option 3 retained 41, lost 31. Option 2 passes #6 to #4 at t=0 straight through away #7, who stands 0.19 m from the line (intercepted 0.2 s). Option 1 carries 1.9 s, then waits for a pass whose `start` is 3.6 s; the press tackles at 2.2 s. Option 3 receives at 0.4 s, waits 1.2 s, then holds the ball until 3.6 s; the press tackles at 2.3 s.
 - **Cause:** generated program timing and geometry, not the executor. In 5 of 9 plans across the three case files a step with `after` was given a `start` 0.6-2.1 s later than its dependency finished. All five lost the ball in the fixed-input run, four of them during or just after that wait. Measured with `qa/dead-time.test.ts`; the sample is small and two of the three files are older than this pass.
 - **Prompt change** (`server/prompts.ts`, scenario-independent): states that `after` makes a step eligible at once, that copying the dependency's `end` into `start` makes the player wait while a presser closes, and that a pass line within about 1 m of an opponent can be intercepted. Pinned executor semantics with a contract test in `src/ai/execution.test.ts`.
@@ -130,7 +130,7 @@ To exercise the flow: `npm run dev`, open `http://127.0.0.1:5173/`, "Try a compl
 
 ## 2026-11-28 — Pre-deployment fixes: provider accounting, generation-time execution check, production QA
 
-Attribution: the three findings below come from the Codex review `docs/kiro-handoff/REVIEW_2026-11-28.md`; the review's own reruns are not counted here. Everything in "Changes" and "Checks" was done and run by Kiro in this checkout. Provenance of earlier saved cases is unchanged.
+Attribution: the three findings below come from the independent AI review `docs/kiro-handoff/REVIEW_2026-11-28.md`; the review's own reruns are not counted here. Everything in "Changes" and "Checks" was done and run by Kiro in this checkout. Provenance of earlier saved cases is unchanged.
 
 ### Status
 
@@ -186,7 +186,7 @@ Final state, run by Kiro after the last code change: `npm test` 22 files passed 
 
 ## 2026-11-28 (later) — Diagnostics correction and judge-demo release preparation
 
-Attribution: the finding below is from the Codex review `docs/kiro-handoff/RELEASE_REVIEW_2026-11-28.md` and its evidence file `docs/kiro-handoff/review-evidence/2026-11-28-diagnostic-false-rejection.json`; the review's own reruns are not counted here. The judge-demo proposal is Codex's (`docs/kiro-handoff/JUDGE_DEMO_PLAN.md`); the owner chose the scope and a monthly spending target under $10. Everything under "Changes" and "Checks" was done and run by Kiro. No cloud action of any kind was taken.
+Attribution: the finding below is from the independent AI review `docs/kiro-handoff/RELEASE_REVIEW_2026-11-28.md` and its evidence file `docs/kiro-handoff/review-evidence/2026-11-28-diagnostic-false-rejection.json`; the review's own reruns are not counted here. The judge-demo proposal came from the independent AI review (`docs/kiro-handoff/JUDGE_DEMO_PLAN.md`); the owner chose the scope and a monthly spending target under $10. Everything under "Changes" and "Checks" was done and run by Kiro. No cloud action of any kind was taken.
 
 ### Status
 
@@ -239,16 +239,16 @@ Before-state evidence: 4 failures (2 gate tests, 2 route tests) with the unchang
 
 ## 2026-11-29 Kiro: goalkeeper bound, wording, Metrica omission, self-hosted preparation
 
-Review evidence (Codex): `docs/kiro-handoff/review-evidence/2026-11-28-goalkeeper-bound.json` and the self-hosted plan. Nothing was deployed, uploaded, built into an image or published.
+Independent AI review evidence: `docs/kiro-handoff/review-evidence/2026-11-28-goalkeeper-bound.json` and the self-hosted plan. Nothing was deployed, uploaded, built into an image or published.
 
-- Goalkeeper bound: the movement-window proof used 5 m/s for goalkeepers (outfield players already used 7.2), but the engine lets a goalkeeper move at 6 m/s (`KEEPER_SPEED`). The bound is now `topSpeed(role)` (goalkeeper 6, others 7.2, the maximum over possession states). The exact Codex case is admitted with one provider call. The 60 m / 1 s window is still rejected. Added properties (seeds 20261128/20261129) and a measured-speed pin. Setting the goalkeeper bound back to 5 makes 4 tests fail.
+- Goalkeeper bound: the movement-window proof used 5 m/s for goalkeepers (outfield players already used 7.2), but the engine lets a goalkeeper move at 6 m/s (`KEEPER_SPEED`). The bound is now `topSpeed(role)` (goalkeeper 6, others 7.2, the maximum over possession states). The exact review case is admitted with one provider call. The 60 m / 1 s window is still rejected. Added properties (seeds 20261128/20261129) and a measured-speed pin. Setting the goalkeeper bound back to 5 makes 4 tests fail.
 - Wording: shutdown is bounded, not lossless (grace 190 s covers one 180 s attempt, not a two-attempt task; restart only when idle). The budget is a per-process tripwire; the provider balance is account-wide, so there is no absolute bound. Added a 402 route test (not billed, not retried).
 - Metrica: `.dockerignore` omits `public/data/metrica-example.json` and `scripts/import-metrica.mjs`; local source is intact. `qa/context-build.mjs` (12 checks) confirms absence from the built output, a 404, and that the app still opens. The Metrica README asks for responsible use and attribution; no standard license was detected.
 - Self-hosted preparation: `deploy/docker-compose.yml` (loopback 127.0.0.1:8080, 512m, read-only, cap_drop ALL, stop grace 200 s), `deploy/Caddyfile.touchline`, `deploy/touchline.env.example`, `fly.toml` moved to `deploy/historical/` as superseded, `npm run package:release` with a secret scan, and extra `remote-verify` checks. Build memory measured: npm ci 291 MB, build 373 MB, server bundle 127 MB peak.
 - Not verified: the Docker image was never built (daemon stopped); the Caddy block was never validated (no binary); the hostname, DNS and server renewal are unconfirmed. Compose was checked with `docker-compose config` only.
 - Results: `npm test` 282 passed, 4 skipped; both builds pass; `git diff --check` clean; production-smoke 19/19; context-build 12/12; remote-verify --local 19/19; pipeline 14/14; print 17/17; state-matrix 45/45.
 
-## 2026-11-29 Kiro: live-verifier deadline and rollback correction (Codex review `SELF_HOSTED_RELEASE_REVIEW_2026-11-29.md`)
+## 2026-11-29 Kiro: live-verifier deadline and rollback correction (independent AI review `SELF_HOSTED_RELEASE_REVIEW_2026-11-29.md`)
 
 - Live deadline: both live waits in `qa/remote-verify.mjs` now use `waitForLiveResult` with one named `LIVE_RESULT_DEADLINE_MS` = 450 s (`qa/live-wait.mjs`), above two 180 s attempts and the 400 s Caddy header timeout. A real error notice or real expiry still fails. Checked with a scripted page on virtual time (`qa/release-checks.test.ts`): a result at 340 s fails the old 280 s deadline and passes the new one; a result after 450 s fails; an early error fails. Setting the constant back to 280 s fails that test. No paid call and no real waiting. The worker trace and its negative controls were not touched.
 - Rollback: `docs/DEPLOYMENT_PLAN.md` now separates undoing a first installation from rolling back an update. Before an update the running image is tagged `touchline-lab:previous` and archives are kept in `/opt/touchline/releases`. Rollback extracts the previous archive into an empty directory, swaps it in, re-tags the retained image and runs `docker compose up -d --no-build`. The env file, PostgreSQL, retired sites and other Caddy config are not touched; Caddy is validated before any reload. The fixture test shows a failed-release-only file is absent after the restore, with a negative control showing the old extract-over method keeps it. This is a directory check only. Docker image rollback is untested because no image exists.
@@ -334,7 +334,7 @@ No model call, no new allowance, nothing deployed, no default mode changed, no r
 - Next: `docs/evidence/kiro/2026-12-01-brief-pair-2-proposal.md` (4 calls, 100,000-token cap, own ledger, v3 checks and review items fixed in advance). Not authorized, not run. Pair 2 against pair 1 is not a mode-only comparison; only the two cells inside pair 2 are.
 - Not verified: anything about real model output under the new request; coach review.
 
-## 2026-12-02 (Kiro): semantic fixes before latency-brief-pair-2 (after Codex's offline review probes)
+## 2026-12-02 (Kiro): semantic fixes before latency-brief-pair-2 (after independent AI review probes)
 
 - Step facts now carry `started` and `completed` instead of `happened`. A step that began but did not finish (the frozen intercepted pass `p1-pass-4-alt`, 1.8 s, intercepted at 1.956 s) reads "started at 1.8 s, did not finish (the pass did not complete)". Skipped and not-started steps still read "did not run" / "did not start".
 - The brief prompt no longer says an unfinished step did not happen. It says it was attempted but not completed.
@@ -355,7 +355,7 @@ No model call, no new allowance, nothing deployed, no default mode changed, no r
 
 - Decision: no default mode changes; fast switch kept, not enabled. A/B on the frozen case paused.
 - Added one general rule to the brief prompt (comparisons such as safer/safest need metric, options and situation; completing one step is not plan retention; propose new actions as tests). No keyword filter, no extra model call. Request now 18,752 B, reservation 35,136. Not tried on a real model.
-- Supplement to the pair-2 review in a new file (`review-supplement-2026-12-02.md`), recording Codex's confirmation of home #6 at (52, 34) and the unsupported comparative phrases. Original reviews/briefs/post-review untouched.
+- Supplement to the pair-2 review in a new file (`review-supplement-2026-12-02.md`), recording the independent AI review's confirmation of home #6 at (52, 34) and the unsupported comparative phrases. Original reviews/briefs/post-review untouched.
 - Candidate note with trial flow and next-acceptance proposal: `docs/evidence/kiro/2026-12-02-judge-candidate.md`.
 - Checks: `npm test` 432 passed, 10 skipped; both builds; `git diff --check`. No browser rerun (no UI change). No model call.
 

@@ -1,7 +1,7 @@
 // The program-stated facts of the brief, on the FROZEN live case (a recorded run of 2026-11-29: three options, 48 shared inputs, every option has a counterexample).
 // Expected counts below are the executor's own results for that case, written down so a change in how facts are derived shows up as a failing number.
 import { describe, expect, it } from 'vitest';
-import liveExport from '../../docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json';
+import liveExport from '../../docs/kiro-handoff/review-evidence/review-2026-11-29-live-case.json';
 import { ENGINE_VERSION } from './contracts';
 import { activeRevision, movePlayer, recordAnalysis } from './case';
 import { buildCoachAnalysis } from './evidence';

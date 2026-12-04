@@ -6,7 +6,7 @@
 
 ## 已独立核实的事实
 
-Codex 在 2026-11-30 阅读了 `latency-intake-pair-1` 的保存结果和账本，并分别运行了两份结果的 `qa/inspect-bench-cell.test.ts`，均为离线回放，没有付费调用。
+独立 AI 复核在 2026-11-30 阅读了 `latency-intake-pair-1` 的保存结果和账本，并分别运行了两份结果的 `qa/inspect-bench-cell.test.ts`，均为离线回放，没有付费调用。
 
 - 2 次服务商调用，共 25,001 token；fast 14,890 ms，reasoning 63,231 ms。
 - fast 三个方案各 48 个输入，全部丢球；reasoning 的第三人方案保住球 69/72。
@@ -24,7 +24,7 @@ Codex 在 2026-11-30 阅读了 `latency-intake-pair-1` 的保存结果和账本�
 
 ## 1. 修复复核结果汇总
 
-`qa/bench-lib.ts` 的 `summarize` 目前只接收 `manualReviewDone?: boolean`。Codex 用这次两份真实 `summaryCell` 离线调用得到：
+`qa/bench-lib.ts` 的 `summarize` 目前只接收 `manualReviewDone?: boolean`。独立 AI 复核用这次两份真实 `summaryCell` 离线调用得到：
 
 ```text
 manualReviewDone=false -> pending-manual-review, meetsTarget=false

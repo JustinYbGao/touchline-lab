@@ -1,6 +1,6 @@
 # Self-hosted release review — 2026-11-29
 
-Codex review of Kiro's 282-test handoff. This review changes handoff documents only. No application or QA implementation was changed; no model call, upload, remote command, image build, DNS change or deployment was performed.
+Independent AI review of Kiro's 282-test handoff. This review changes handoff documents only. No application or QA implementation was changed; no model call, upload, remote command, image build, DNS change or deployment was performed.
 
 ## Independently verified
 
@@ -11,7 +11,7 @@ Codex review of Kiro's 282-test handoff. This review changes handoff documents o
 - Submitted archive: `release/touchline-lab-context-2026-11-29.tar.gz`, SHA-256 `72f6f0dcc05c9fa187b56f5a2e9dc5e01beae9b2ecf6f26f5fbe1a28e02bda1f`. The sidecar matched; 146 regular files including the manifest, no unsafe archive members. Every archived source file matched the checkout **before this review's document edits**.
 - `.env.local`, Git history and `public/data/metrica-example.json` were absent from that archive. The local Metrica source remains. This is an archive-content check, not a claim that the Docker image was built or exhaustively proven free of every possible secret.
 
-The other browser, printing, context-build and remote self-test counts remain Kiro's reported results; Codex did not rerun them here. Docker, actual Caddy validation, TLS and the live hosted workflow remain unverified.
+The other browser, printing, context-build and remote self-test counts remain Kiro's reported results; the independent AI review did not rerun them here. Docker, actual Caddy validation, TLS and the live hosted workflow remain unverified.
 
 ## 1. Allow the live verification to cover the supported request duration
 

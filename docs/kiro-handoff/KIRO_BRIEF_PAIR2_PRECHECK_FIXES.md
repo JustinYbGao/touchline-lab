@@ -1,8 +1,8 @@
 # Kiro：pair-2 前的小范围语义修正
 
-整体改造方向保留。Codex 已独立重跑：424 项通过、10 项跳过，两个构建通过，diff 检查无问题。本轮不用扩展功能、评测矩阵或再改架构，只修下面的事实语义和复核口径。
+整体改造方向保留。独立 AI 复核已重跑：424 项通过、10 项跳过，两个构建通过，diff 检查无问题。本轮不用扩展功能、评测矩阵或再改架构，只修下面的事实语义和复核口径。
 
-离线复现原文在 `docs/evidence/codex/2026-12-02-brief-facts-review-probes.txt`。第一项直接来自 pair-2 将使用的冻结输入；第二项是隔离诊断样例，不是战术候选，也不用于比较模型质量。没有付费调用、没有改动任何原始实验文件。
+离线复现原文在 `docs/evidence/independent-review/2026-12-02-brief-facts-review-probes.txt`。第一项直接来自 pair-2 将使用的冻结输入；第二项是隔离诊断样例，不是战术候选，也不用于比较模型质量。没有付费调用、没有改动任何原始实验文件。
 
 ## 1. 区分未开始、已开始但未完成、已完成
 
@@ -36,7 +36,7 @@
 
 目前每个 `incomplete` 都转换为 `The ball does not reach a teammate`。执行器的同一个事件类型还用于整段动作在时间窗内没有完成，这不一定涉及传球。
 
-Codex 的隔离诊断：带球动作开始但时间窗不足，运行结束时 `retained=true`、`turnover=false`；执行器事件原文是 `The move did not finish within the simulation time limit.`，事实卡却写成球没到队友。这个样例未被保存成候选。
+独立 AI 复核的隔离诊断：带球动作开始但时间窗不足，运行结束时 `retained=true`、`turnover=false`；执行器事件原文是 `The move did not finish within the simulation time limit.`，事实卡却写成球没到队友。这个样例未被保存成候选。
 
 根据已记录的事件/执行状态区分，或使用不添加因果的中性表述，例如 `The sequence did not complete.`。缺少足够结构化依据时宁可保持中性，不靠猜测虚构一次传球。不要为此重构全套事件协议。
 

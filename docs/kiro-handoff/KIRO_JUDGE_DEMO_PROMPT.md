@@ -4,7 +4,7 @@ Continue in the existing `touchline-lab` checkout. Preserve all existing uncommi
 
 ## Current state — 2026-11-29
 
-Your goalkeeper correction, shutdown/budget wording, Metrica packaging exclusion and self-hosted preparation are present. Codex independently reran **282 passing tests, 4 diagnostic skips, both builds and a clean diff check**. The submitted archive hash and source contents matched before the new review documents were added. Do not repeat the previous implementation assignments or redesign the frontend.
+Your goalkeeper correction, shutdown/budget wording, Metrica packaging exclusion and self-hosted preparation are present. An independent AI review reran **282 passing tests, 4 diagnostic skips, both builds and a clean diff check**. The submitted archive hash and source contents matched before the new review documents were added. Do not repeat the previous implementation assignments or redesign the frontend.
 
 Read:
 

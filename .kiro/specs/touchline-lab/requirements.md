@@ -1,6 +1,6 @@
 # Touchline Lab — Product requirements
 
-Handoff baseline: 2026-11-25. Prepared from the working Codex prototype for subsequent Kiro development. Read [current state](../../../docs/kiro-handoff/CURRENT_STATE.md) to distinguish existing behaviour from requested hardening.
+Handoff baseline: 2026-11-25. Prepared from the working prototype for subsequent Kiro development. Read [current state](../../../docs/kiro-handoff/CURRENT_STATE.md) to distinguish existing behaviour from requested hardening.
 
 ## Product purpose
 

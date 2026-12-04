@@ -1,6 +1,6 @@
 {
   "reviewDate": "2026-11-28",
-  "author": "Codex independent review; not Kiro implementation evidence",
+  "author": "Independent AI review; not Kiro implementation evidence",
   "kind": "synthetic deterministic executor regressions; no model calls",
   "sourceSha256": {
     "src/ai/diagnostics.ts": "6779a184b2c6aba5566afc4c40f52c2227e1243f556389375339b17810246600",

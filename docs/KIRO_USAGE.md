@@ -2,7 +2,7 @@
 
 Touchline Lab is my Frankenstein entry: AI-generated football tactics are challenged by property-based software testing.
 
-I began with a Codex-assisted prototype, then continued development in Kiro. I used the inherited specification and steering files to keep implementation focused on a working coaching workflow. Those files remain at the repository root in `.kiro/`; their presence is not a claim that Kiro originally wrote them.
+I began with an initial prototype, then continued development in Kiro. I used the inherited specification and steering files to keep implementation focused on a working coaching workflow. Those files remain at the repository root in `.kiro/`; their presence is not a claim that Kiro originally wrote them.
 
 ## From a plausible revision to a regression result
 
@@ -18,7 +18,7 @@ Model-mode comparisons exposed an important weakness: a reply could have valid J
 
 ## Production and verification
 
-Kiro added provider usage accounting, per-attempt timing records, bounded correction behavior, the production server, deployment templates and release checks. Codex reviewed changes and handled separate acceptance and deployment work. The dated work log identifies what was inherited, implemented, tested with scripted responses, or checked using a real provider.
+Kiro added provider usage accounting, per-attempt timing records, bounded correction behavior, the production server, deployment templates and release checks. Independent AI review, acceptance and deployment work were recorded separately. The dated work log identifies what was inherited, implemented, tested with scripted responses, or checked using a real provider.
 
 ## Files to inspect
 

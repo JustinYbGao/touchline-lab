@@ -16,4 +16,4 @@
 - 验收与演示：[ACCEPTANCE.md](kiro-handoff/ACCEPTANCE.md)
 - 已实现内容、边界与代码地图：[CURRENT_STATE.md](kiro-handoff/CURRENT_STATE.md)
 
-原型和本交接文档由 Codex 完成；后续由 Kiro 实际进行的开发应单独、如实记录。仅复制 .kiro 文件不代表已经使用 Kiro 开发。密钥保留在本地 .env.local，不包含在便携交接包中。
+原型和本交接文档在 Kiro 接手前以 AI 辅助方式完成；后续由 Kiro 实际进行的开发应单独、如实记录。仅复制 .kiro 文件不代表已经使用 Kiro 开发。密钥保留在本地 .env.local，不包含在便携交接包中。

@@ -57,4 +57,4 @@ Continue through the local milestone. Routine reversible edits and local tests a
 
 The local milestone must be functional software, not only an attractive screenshot. Leave it running with concise instructions to exercise the full flow. Public deployment/submission comes next, with a concrete server/cost/access plan; do not claim static frontend output alone is a complete deployed app.
 
-Record development in `docs/kiro-work-log.md`. Attribute the inherited Codex prototype/specifications accurately, and describe the frontend and integration work you actually perform in Kiro. No amount of cosmetic change is an official eligibility guarantee.
+Record development in `docs/kiro-work-log.md`. Attribute the inherited prototype/specifications accurately, and describe the frontend and integration work you actually perform in Kiro. No amount of cosmetic change is an official eligibility guarantee.

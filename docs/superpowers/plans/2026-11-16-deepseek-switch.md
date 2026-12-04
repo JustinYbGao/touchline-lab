@@ -2,9 +2,9 @@
 
 > **For agentic workers:** Use subagent-driven-development for implementation and independent review. The user approved the replacement candidate and is entering the key in the project `.env.local`; no further design approval is needed.
 
-**Goal:** Replace the default Codex CLI transport with DeepSeek's current `deepseek-flash` API, and verify the existing football generation → counterexample → revision → retest flow.
+**Goal:** Replace the default local model CLI transport with DeepSeek's current `deepseek-flash` API, and verify the existing football generation → counterexample → revision → retest flow.
 
-**Architecture:** A small server-only HTTP adapter replaces `server/codex.ts`. Vite loads `DEEPSEEK_API_KEY` without exposing it to client bundles. Keep existing request guards, semantic validators, frozen simulations and bounded correction. Record actual API token usage across successful and correction responses; old saved Codex examples retain their true provenance until a genuine DeepSeek example is recorded.
+**Architecture:** A small server-only HTTP adapter replaces the legacy local CLI adapter. Vite loads `DEEPSEEK_API_KEY` without exposing it to client bundles. Keep existing request guards, semantic validators, frozen simulations and bounded correction. Record actual API token usage across successful and correction responses; old saved local-CLI examples retain their true provenance until a genuine DeepSeek example is recorded.
 
 **Tech stack:** Existing Node 20 fetch, Vite loadEnv, TypeScript, Vitest; no new dependency or provider framework.
 
@@ -12,7 +12,7 @@
 
 - Default requested model is `deepseek-flash`, currently documented as DeepSeek-V4.1-Flash-1017. Endpoint is fixed to `https://api.deepseek.com/chat/completions`; API key goes only in its Authorization header.
 - Read `DEEPSEEK_API_KEY` server-side from project env files or process environment. Never use a VITE-prefixed secret, print the key, commit it, embed it in JSON exports, or return upstream raw error bodies. Do not inspect `.env.local` values in tool output.
-- No silent fallback to Codex or saved responses on a live error. Remove the now-unused Codex adapter and its process-only tests, retaining unrelated request/evidence tests.
+- No silent fallback to the legacy CLI or saved responses on a live error. Remove the now-unused local CLI adapter and its process-only tests, retaining unrelated request/evidence tests.
 - Preserve all existing simulation, counterexample, same-condition retest and source/fact boundaries. No model-specific football templates or modifications to scores.
 - Use JSON object mode with the exact existing schema supplied as prompt data, then parse and semantically validate in the server. JSON mode is not claimed to enforce the schema at the provider.
 - Use thinking enabled with low reasoning effort and max_tokens 16384; no tools or search. Per-call timeout 180000 ms and upstream abort on caller cancellation, including during response-body reading.
@@ -22,7 +22,7 @@
 
 ## Task 1: server transport and configuration
 
-**Owner:** implementation worker. Files: new `server/deepseek.ts`, new `server/deepseek.test.ts`; modify `server/plugin.ts`, `server/server.test.ts`, `server/revision.test.ts`, `vite.config.ts`, `src/ai/contracts.ts`; remove `server/codex.ts`; add `.env.example`. Do not edit `.env.local`, UI, docs, engine or saved responses.
+**Owner:** implementation worker. Files: new `server/deepseek.ts`, new `server/deepseek.test.ts`; modify `server/plugin.ts`, `server/server.test.ts`, `server/revision.test.ts`, `vite.config.ts`, `src/ai/contracts.ts`; remove the legacy local CLI adapter; add `.env.example`. Do not edit `.env.local`, UI, docs, engine or saved responses.
 
 **Shared additions:**
 
@@ -86,7 +86,7 @@ Official docs checked 2026-11-16: https://api-docs.deepseek.com/quick_start/pric
 
 **Owner:** root. Files: `src/ai/Lab.tsx`, `src/ai/client.ts` (copy only if needed), README, `.kiro/steering/product.md`, `docs/KIRO-HANDOFF.md`, `docs/VERIFICATION.md`, genuine public example/evidence artifacts. No credential values in outputs.
 
-- [x] Update live-source/missing-status UI copy to DeepSeek server API. Keep ModelStamp driven by actual meta; old saved Codex responses are still described by their recorded metadata. Show usage when present:
+- [x] Update live-source/missing-status UI copy to DeepSeek server API. Keep ModelStamp driven by actual meta; old saved local-CLI responses are still described by their recorded metadata. Show usage when present:
 
 ```tsx
 {meta.usage && <span>输入 {meta.usage.inputTokens} / 输出 {meta.usage.outputTokens} token · {meta.usage.requests} 次请求</span>}

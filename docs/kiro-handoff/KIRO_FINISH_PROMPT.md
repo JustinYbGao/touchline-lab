@@ -6,7 +6,7 @@ Continue in the existing `touchline-lab` checkout. This is the next assignment a
 
 Read `docs/kiro-work-log.md`, `docs/kiro-handoff/REVIEW_2026-11-26.md` and the relevant remaining checks in `docs/superpowers/plans/2026-11-25-kiro-frontend-refresh.md`. The original behavioural contracts still apply. Speak Chinese to the owner; product UI and generated coaching prose are English.
 
-Codex independently reran the existing 19-file / 204-test suite, build and diff check on 2026-11-26. That is a review result, not your new run. Record the state at your own next milestone and do not inflate Kiro's work log with reviewer actions.
+An independent AI review reran the existing 19-file / 204-test suite, build and diff check on 2026-11-26. That is a review result, not your new run. Record the state at your own next milestone and do not inflate Kiro's work log with reviewer actions.
 
 ## 1. Close the visible responsive defect
 
@@ -62,7 +62,7 @@ For network timing/cancellation/conflict-negative paths, deterministic test resp
 ## 5. Close the local milestone and prepare release
 
 - Run affected checks as you work, then `npm test`, `npm run build` and `git diff --check` after the final change. Report actual results and the existing chunk advisory if it remains relevant.
-- Record code changes, root-cause findings, live versus stubbed checks, screenshot/script locations and unresolved gaps in `docs/kiro-work-log.md`. A–C implementation and A–D acceptance must have separate statuses. Keep Codex prototype/review and Kiro implementation attribution accurate.
+- Record code changes, root-cause findings, live versus stubbed checks, screenshot/script locations and unresolved gaps in `docs/kiro-work-log.md`. A–C implementation and A–D acceptance must have separate statuses. Keep inherited prototype, independent AI review and Kiro implementation attribution accurate.
 - Leave a reproducible walkthrough: describe/sketch → generate options → common tests → failing-input replay → constrained revision/regression → coaching choice → practice. Preserve an honest failed revision as well as any useful alternative/improvement actually observed.
 - Once local acceptance is complete, prepare the deployment configuration and concrete hosting/cost/access plan. The app needs a working server for model endpoints, server-only credentials and appropriate usage controls; static `dist` alone is insufficient. Present any required publication/cost decision only after the setup is reviewable. Do not publish or claim deployment as part of this local milestone.
 

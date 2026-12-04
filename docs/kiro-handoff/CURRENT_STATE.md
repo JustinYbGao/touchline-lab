@@ -10,13 +10,13 @@
 
 **2026-11-28 update:** Latest independent checks: 222 tests pass, 3 on-demand diagnostic tests skip; frontend and server builds pass. The local/browser/live acceptance evidence remains attributed to Kiro. Production preparation is present but unlaunched. Review reproduced failed-response token undercounting and threshold overrun, and identified a weak worker-rerun assertion plus the need for a separate fresh-generation diagnostic boundary. Use [the current review](REVIEW_2026-11-28.md) and [targeted follow-up](KIRO_PREDEPLOY_PROMPT.md); earlier snapshots below are historical.
 
-**2026-11-26 update:** Kiro implemented the main A–C layouts and partially exercised D. Codex independently reran 19 files / 204 passing tests, the successful build and clean diff check. These are not a full browser/live-model acceptance. Read [the current review](REVIEW_2026-11-26.md) and [remaining assignment](KIRO_FINISH_PROMPT.md); the dated baseline and task-5-only status below are historical snapshots.
+**2026-11-26 update:** Kiro implemented the main A–C layouts and partially exercised D. An independent AI review reran 19 files / 204 passing tests, the successful build and clean diff check. These are not a full browser/live-model acceptance. Read [the current review](REVIEW_2026-11-26.md) and [remaining assignment](KIRO_FINISH_PROMPT.md); the dated baseline and task-5-only status below are historical snapshots.
 
 Updated 2026-11-25: continue in this existing project, with Kiro owning the frontend redesign and real integration checks in [the active phase plan](../superpowers/plans/2026-11-25-kiro-frontend-refresh.md). The separate full-rebuild route is no longer selected.
 
 Kiro has implemented task 5; see [its work log](../kiro-work-log.md). The corresponding constraint/retest files and UI block are present. The owner relayed a post-change result of 19 test files / 203 passing tests and a successful build. This document update did not rerun those commands. Live constrained generation, browser verification of the retest block and broader position checks remain pending.
 
-The verified baseline below is the earlier Codex handoff snapshot, before task 5, not the current test result. Frontend implementation work described in the new phase plan has not yet been performed by this documentation update.
+The verified baseline below is the earlier handoff snapshot, before task 5, not the current test result. Frontend implementation work described in the new phase plan has not yet been performed by this documentation update.
 
 ## Verified baseline
 

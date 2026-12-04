@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { check, finish, launch, loadExample, OUT, startDevApp } from './lib.mjs';
 const URL_BASE = await startDevApp();
-const FROZEN = JSON.parse(fs.readFileSync('docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json', 'utf8'));
+const FROZEN = JSON.parse(fs.readFileSync('docs/kiro-handoff/review-evidence/review-2026-11-29-live-case.json', 'utf8'));
 const frozenRev = FROZEN.case.revisions[0];
 const briefReply = { brief: frozenRev.brief.value, meta: frozenRev.brief.meta };
 

@@ -11,7 +11,7 @@
   "basis": [
    "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.fast.json",
    "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.reasoning.json",
-   "docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json",
+   "docs/kiro-handoff/review-evidence/review-2026-11-29-live-case.json",
    "qa/inspect-frozen-evidence.test.ts (per-plan pool numbers, per-opponent turnovers, trace steps and events)"
   ],
   "items": [
@@ -49,7 +49,7 @@
   "basis": [
    "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.fast.json",
    "docs/evidence/kiro/bench/latency-brief-pair-1/cells/frozen-live-case.brief.reasoning.json",
-   "docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json",
+   "docs/kiro-handoff/review-evidence/review-2026-11-29-live-case.json",
    "qa/inspect-frozen-evidence.test.ts (per-plan pool numbers, per-opponent turnovers, trace steps and events)"
   ],
   "items": [

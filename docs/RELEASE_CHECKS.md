@@ -13,8 +13,8 @@
 
 ## Video
 
-- File: `Touchline-Lab-Kiroween-2026.mp4`
-- Duration: **140.4 seconds**, under three minutes.
+- File: `Touchline-Lab-Kiroween-2026-v2.mp4`
+- Duration: **140.03 seconds**, under three minutes.
 - H.264, **1920 × 1080**, 30 fps, yuv420p; AAC narration at 48 kHz.
 - Full file decoded successfully with no reported decoder errors.
 - Audio is present in all nine chapters. Measured peak is below full scale; narration loudness was normalized. English subtitles are burned in, with a separate 28-cue SRT file; all cue times are in bounds and do not overlap.
@@ -29,3 +29,9 @@ Upload only the final MP4 to YouTube, optionally adding the separate SRT and sup
 ## Deployment record
 
 Deployment and repository URLs are recorded in `PUBLICATION.md` once independently checked. No paid model calls are part of this release verification.
+
+## December 3 wording and media revision
+
+The public copy uses neutral descriptions for the inherited prototype and independent AI review. Kiro's actual implementation scope, model metadata and simulation outcomes are unchanged. The renamed live-case fixture is byte-for-byte identical to its prior version. After the fixture references changed, all 448 tests and both builds passed. The first test attempt was blocked by sandbox loopback permissions; the rerun allowed local sockets and made no provider calls.
+
+The Kiro narration chapter and card were updated, and the complete video was re-exported as v2 with matching subtitles and transcript. Earlier delivered files remain local historical versions; use only v2 for upload. This is a new commit on the existing public branch; prior Git commits were not rewritten.

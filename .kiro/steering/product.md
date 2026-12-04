@@ -15,7 +15,7 @@ inclusion: always
 
 **Latest owner direction, 2026-11-25:** Continue Kiro development in this existing `touchline-lab` checkout. The next phase is a substantial frontend interaction/visual redesign, then real AI and end-to-end integration checks. The separate `touchline-lab-kiro` full-rebuild route is no longer selected. Read `docs/kiro-handoff/KIRO_NEXT_PROMPT.md` and `docs/superpowers/plans/2026-11-25-kiro-frontend-refresh.md`. Preserve existing work, the engine/server/storage foundation and Kiro's completed task-5 patch.
 
-The original prototype/specifications were prepared with Codex. Kiro's subsequent work is recorded in docs/kiro-work-log.md. Read docs/kiro-handoff/START_HERE.md and .kiro/specs/touchline-lab/ for behavioural contracts; the active frontend phase plan supersedes older layout restrictions and task priorities.
+The original prototype/specifications were prepared with AI assistance before the Kiro phase. Kiro's subsequent work is recorded in docs/kiro-work-log.md. Read docs/kiro-handoff/START_HERE.md and .kiro/specs/touchline-lab/ for behavioural contracts; the active frontend phase plan supersedes older layout restrictions and task priorities.
 
 ## Product
 

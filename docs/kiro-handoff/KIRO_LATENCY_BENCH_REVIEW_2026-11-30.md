@@ -6,7 +6,7 @@
 
 - `npm test`：317 通过、5 跳过。第一次受限沙箱运行因为不能监听 127.0.0.1 出现 EPERM；在允许本地监听的环境重跑后通过，不是应用测试回归。
 - `npm run build`、`npm run build:server` 通过；`git diff --check` 干净。前端大块体积提示仍存在。
-- `BENCH=dry` 对照脚本独立运行通过，结果在 `docs/evidence/codex/2026-11-30-latency-bench-dry-review.json`。没有付费调用。
+- `BENCH=dry` 对照脚本独立运行通过，结果在 `docs/evidence/independent-review/2026-11-30-latency-bench-dry-review.json`。没有付费调用。
 - 候选包 SHA-256 为 `ce702a4f9a9cfa9ce5b62c9b89b10495974be80982c407fc7c5fed84f8ec6a78`，现有包内文件与工作区对应文件一致。
 - 已发布包 SHA-256 仍是 `1b94af30b0481159c7c5aa90ac20f504cc91e98124b4a4985f9dfeb34cb1ca1a`。
 - 模式默认仍为 reasoning；fast 失败后的唯一纠错使用 reasoning。这部分实现继续保留。
@@ -25,7 +25,7 @@
 2. reasoning 在 100 秒失败；fast 在 1 秒失败，两组都没有成功产物。
 3. fast 返回 HTTP 200，但资源/约束质量标记为 false。
 
-复现数据：`docs/evidence/codex/2026-11-30-latency-review-probes.json`。
+复现数据：`docs/evidence/independent-review/2026-11-30-latency-review-probes.json`。
 
 修复要求：
 
@@ -71,7 +71,7 @@
 
 `vite.config.ts:7` 只从 `.env.local` 加载 `DEEPSEEK_` 前缀，`server/plugin.ts:252` 却只从 `process.env` 读取 MODEL_MODE。把 `MODEL_MODE_INTAKE=fast` 写进 `.env.local` 不会进入这条模式策略；通过 shell 环境设置和生产环境设置是另一条路径。
 
-已用临时环境文件离线复现：文件中 mode=fast，但当前 Vite 加载结果和 process.env 均没有这个字段。证据：`docs/evidence/codex/2026-11-30-local-mode-review.json`。没有修改真实环境文件或调用模型。
+已用临时环境文件离线复现：文件中 mode=fast，但当前 Vite 加载结果和 process.env 均没有这个字段。证据：`docs/evidence/independent-review/2026-11-30-local-mode-review.json`。没有修改真实环境文件或调用模型。
 
 明确支持并测试本地开发的 MODEL_MODE 环境文件加载，同时保持 shell 环境覆盖规则和无效值拒绝。模式设置只传给服务端插件，不注入客户端 bundle；不要通过改动真实 `.env.local` 或打印 key 来验证。用临时环境文件和桩请求证明发出的 thinking 字段确实改变。
 

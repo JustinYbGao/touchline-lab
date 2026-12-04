@@ -100,7 +100,7 @@ describe('generation-time contract findings (proven timing defects)', () => {
 describe('historical programs are untouched by the generation-time boundary', () => {
   // public/data/ai-example.json (a recorded model scenario) contains a proven timing defect: "b1_2_move" asks home #2 to cover 19.5 m in 2.8 s.
   const earlier = structuredClone(aiExample.session) as unknown as ReturnType<typeof fixture>;
-  // The recorded development example's first version is a Codex-era generation; the proof cannot establish its old problems, so they are only observations.
+  // The recorded development example's first version is an early-prototype generation; the proof cannot establish its old problems, so they are only observations.
   const recordedFirst = structuredClone(recorded.case.revisions[0].session) as unknown as ReturnType<typeof fixture>;
 
   it('still parses a stored session that contains a proven timing defect, and the stored plans are unchanged', () => {

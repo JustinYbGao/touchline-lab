@@ -11,7 +11,7 @@
 #      come from stdin and stay out of shell history.
 #   3. Deploy exactly one Machine: `fly deploy --ha=false`. `min_machines_running` below is a floor, not a cap; --ha=false is what prevents the spare Machine.
 #
-# Settings below are Codex's proposal (JUDGE_DEMO_PLAN.md) as prepared by Kiro, checked against https://docs.fly.io/reference/configuration on 2026-11-28.
+# Settings below are the reviewed proposal (JUDGE_DEMO_PLAN.md) as prepared by Kiro, checked against https://docs.fly.io/reference/configuration on 2026-11-28.
 
 app = "REPLACE-WITH-AVAILABLE-APP-NAME"
 primary_region = "iad"          # provisional: Machine prices vary by region; confirm the quote for the region in the account before creating anything

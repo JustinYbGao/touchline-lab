@@ -86,7 +86,7 @@ Reload and restore the selected case, draft and current version. Export a case a
 
 ## A15 — Build and source of truth
 
-Run `npm test`, `npm run build` and `git diff --check`. Report the actual result and any material warning. Use current screenshots and a real walkthrough to demonstrate UI checks. Clearly label live AI, recorded AI and unit-test fixtures. Document which work was inherited from Codex and which Kiro performed.
+Run `npm test`, `npm run build` and `git diff --check`. Report the actual result and any material warning. Use current screenshots and a real walkthrough to demonstrate UI checks. Clearly label live AI, recorded AI and unit-test fixtures. Document which work was inherited from the prototype and which Kiro performed.
 
 ## Compact three-minute demonstration
 

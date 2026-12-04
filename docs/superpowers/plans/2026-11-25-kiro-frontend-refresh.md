@@ -1,6 +1,6 @@
 # Touchline Lab — Kiro frontend refresh and integration plan
 
-> Execution owner: Kiro, in the existing `touchline-lab` checkout. The owner chose continued Kiro development, with a substantial frontend redesign as the recommended next milestone. This supersedes the separate full-rebuild route. This document is a development brief, not application implementation or evidence of completed Kiro work. Implement the components in Kiro; no Codex-written replacement UI is supplied here.
+> Execution owner: Kiro, in the existing `touchline-lab` checkout. The owner chose continued Kiro development, with a substantial frontend redesign as the recommended next milestone. This supersedes the separate full-rebuild route. This document is a development brief, not application implementation or evidence of completed Kiro work. Implement the components in Kiro; no replacement UI implementation is supplied here.
 
 **Goal:** Make a coach able to describe a moment, compare tested choices, understand a failure and create a practice through an attractive, understandable football interface.
 

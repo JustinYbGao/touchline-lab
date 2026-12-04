@@ -13,7 +13,7 @@ The project's MIT license does not replace these third-party licenses. Package l
 
 ## Submission video
 
-- Original composition, screen recording, captions and edit prepared for this entry with Codex assistance.
+- Original composition, screen recording, captions and edit prepared for this entry with AI assistance.
 - Narration: locally generated English neural speech using [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), the `af_heart` voice and [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx). This is synthetic narration, not a recording or imitation of a named person. Model weights are not distributed in the source package.
 - No third-party music, broadcast footage or club logos are included.
 - The video labels the saved AI example. Its test-suite run is a new local computation, with worker completion verified. The recording does not generate a new AI scenario, revision, brief or practice.

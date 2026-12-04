@@ -9,7 +9,7 @@
 - Browser checks: imported the actual generated case, displayed the full practice with nine distinct participants, followed source evidence to its exact replay, preserved annotations across views and Undo, restored the original brief after changing only training resources, and flagged the 15-minute practice as stale when resources changed to 12 minutes. Test-only review notes/checkbox were reset afterwards.
 - A **real browser-initiated AI revision** produced a fourth option, “Quick outlet to 2 before pressure arrives,” and re-ran **288 simulations over the same 72 conditions**. It still produced no shots and increased turnovers to **62/72**. The UI retained those measured results instead of claiming an improvement; Undo restored the previously generated brief/practice. This additional browser revision is preserved in the local case history, not in the earlier two-version evidence file.
 - Responsive browser checks at 390px and 1280px found no horizontal overflow; the temporary viewport was reset. The actual generated practice, its nine participants and its unchecked review state survived a browser reload. The earlier player-number visibility fixes remain covered.
-- No Kiro usage, remote deployment, club evaluation or calibrated match prediction is claimed. Codex implementation continues locally as the user requested. Live model calls in this test took about 31–87 seconds each; this is preparation/interval review, not an instant sideline assistant.
+- No Kiro usage, remote deployment, club evaluation or calibrated match prediction is claimed. AI-assisted prototype implementation continues locally as the user requested. Live model calls in this test took about 31–87 seconds each; this is preparation/interval review, not an instant sideline assistant.
 
 # Player visibility fix — 2026-11-17
 
@@ -67,11 +67,11 @@ These are individual observed calls, not a latency or model-quality benchmark. A
 
 The [original saved generation](evidence/deepseek-right-wing-generation.json) is the genuine DeepSeek response; the default [display sample](../public/data/ai-example.json) now contains its labelled English translation. [DeepSeek feedback evidence](evidence/deepseek-right-wing-feedback.json) preserves the response and revision metadata, fixed condition and measured results. Reproduce it by running `analyzeSession` on its session, appending `revision.revision.plan`, then rerunning with its `batchOptions`; use `simulatePlan` with the recorded counterexample condition. No new model call is needed.
 
-Historical Codex generation is preserved separately in [its original artifact](evidence/codex-right-wing-generation.json), and the older feedback record points there. Its model metadata was not relabelled.
+Historical local-CLI generation is preserved separately in [its original artifact](evidence/legacy-cli-right-wing-generation.json), and the older feedback record points there. Its model metadata was not relabelled.
 
 ---
 
-# Preserved Codex AI verification — 2026-11-16
+# Preserved local-CLI AI verification — 2026-11-16
 
 ## Automated and independent review
 
@@ -85,9 +85,9 @@ Coverage includes generated-program validation, sequential ownership/pass recept
 
 ## Real model and numerical evidence
 
-The authenticated Codex CLI acted as a local bridge to cloud inference with `gpt-6.1-sol`. No API response was substituted by a canned plan after a failed live call.
+The authenticated local model CLI acted as a local bridge to cloud inference with `gpt-6.1-sol`. No API response was substituted by a canned plan after a failed live call.
 
-- Right-wing natural-language generation: 22 players, 3 attack programs and 2 opponent programs in **124,707 ms**. The exact response is saved with provenance in `docs/evidence/codex-right-wing-generation.json`.
+- Right-wing natural-language generation: 22 players, 3 attack programs and 2 opponent programs in **124,707 ms**. The exact response is saved with provenance in `docs/evidence/legacy-cli-right-wing-generation.json`.
 - Initial batch: 144 simulations, 48 shared conditions. The early-cross candidate scored 25.0, with 13 shot attempts, 21 turnovers and 14 retained possessions.
 - First real revision: **44,489 ms**. The exact counterexample remained unsuccessful (intercepted → incomplete, utility 0 → 0). Common-batch average rose 25.0 → 27.9 while turnovers rose 21 → 27. This is not labelled a repaired counterexample.
 - A second real feedback revision: **46,490 ms**. The model changed 7's short carry, the pass timing and 9's receiving position. Exact counterexample: incomplete → shot, utility 0 → 0.6876. On the same 48 conditions, mean score 27.9 → 73.1, shot attempts 17 → 47, turnovers 27 → 1.
@@ -105,7 +105,7 @@ Observed through the desktop computer-use tools against http://127.0.0.1:5173/, 
 - New attack programs used 11/8/10 and a stationary 3, distinct from the saved right-wing case. The browser computed 144 runs over 48 shared conditions.
 - Runtime search found and shrank an actual failure of the return-pass/third-player plan: 3 shrinks, path `0:1:1:1`, condition seed 560502531. The success baseline retained possession; the failure was intercepted.
 - Live browser revision completed in **53,969 ms**, then recomputed 192 runs over the identical 48 conditions. The original return-pass plan was intercepted under the counterexample (0.0); the revised 11→8→10→6 plan retained possession (68.0). Batch average 34.0 → 36.8; turnovers 24/48 → 22/48.
-- AI rationale remains verbatim and is labelled as generated before retesting; the actual computed verdict is separate. The model's cloud execution through local Codex is explicit.
+- AI rationale remains verbatim and is labelled as generated before retesting; the actual computed verdict is separate. The model's cloud execution through the local CLI is explicit.
 - The training choice selected the generated revision and revealed its actual same-condition outcome. Playback advanced from 0 to 10 seconds, and the comparison timeline reached the final numerical frame. Opening the revision selected that candidate on the main board.
 - JSON export downloaded a real 7,446,893-byte file with the original/active sessions, model metadata, conditions, counterexample and revision. Read-back confirmed format `touchline-ai-experiment-v1`, 22 players, focus 11, minute 70, score 0–1, retention objective and four current plans.
 - Independent execution from the exported generation and revision reproduced every batch condition/score and the before/after counterexample utilities exactly. Player 3 stayed at the initial coordinates in every revised replay frame.
@@ -132,7 +132,7 @@ Interface logic tests cover Chinese exclusions, unsupported instructions, fullba
 
 ## Browser checks
 
-Performed through Codex computer-use browser tools on the local Vite app; these are observed interaction checks, not a claim of a Playwright CI suite.
+Performed through browser automation tools on the local Vite app; these are observed interaction checks, not a claim of a Playwright CI suite.
 
 - Initial synthetic scenario runs and displays three distinct action families and 864 computed comparisons.
 - The blocked-cross scenario changes the preferred family to cut-in, with different measured outcomes.

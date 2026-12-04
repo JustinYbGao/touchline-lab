@@ -2,7 +2,7 @@
 
 > **Superseded hosting route, 2026-11-28:** The owner has a Tencent Cloud Hong Kong Ubuntu server and a domain. The active proposal is [SELF_HOSTED_DEMO_PLAN.md](SELF_HOSTED_DEMO_PLAN.md). The Fly choice and its hosting-cost allocation below are historical; do not create a Fly account or Machine. The judge access scope and soft-budget limitations still apply.
 
-Prepared by Codex on 2026-11-28. The owner chose this release scope and a monthly spending target below $10. The host/configuration below is a recommendation awaiting the final release decision; no service, account, repository or paid resource has been created by this review.
+Prepared during independent AI review on 2026-11-28. The owner chose this release scope and a monthly spending target below $10. The host/configuration below is a recommendation awaiting the final release decision; no service, account, repository or paid resource has been created by this review.
 
 ## Deployment proposal
 

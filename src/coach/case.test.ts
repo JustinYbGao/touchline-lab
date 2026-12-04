@@ -8,7 +8,7 @@ import { buildCoachAnalysis } from './evidence';
 import { ENGINE_VERSION } from './contracts';
 import type { ModelMeta } from '../ai/contracts';
 import type { SessionPatch, UpdateReply } from './contracts';
-import liveExport from '../../docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json';
+import liveExport from '../../docs/kiro-handoff/review-evidence/review-2026-11-29-live-case.json';
 
 const meta: ModelMeta = { provider: 'test', model: 'test', generatedAt: '2026-11-22', elapsedMs: 1, requestId: 'test' };
 const emptyPatch = (): SessionPatch => ({ players: [], ball: null, focusId: null, facts: [], addFacts: [], assumptions: [], addAssumptions: [], plans: [], opponents: [], constraints: null });

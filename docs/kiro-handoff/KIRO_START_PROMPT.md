@@ -18,7 +18,7 @@ Read these project files before changing code:
 
 If source code already exists, inspect and run it first. Preserve working functionality, local case formats, visual assets, and existing uncommitted work. Do not replace it with a new framework or a generic dashboard. If the project is empty, reconstruct the same product from these specifications, beginning with one working end-to-end case. Small layout and implementation differences are welcome when they improve clarity without changing the core product.
 
-The existing prototype and handoff were produced with Codex. Your future changes are the Kiro work. Keep that provenance accurate; do not invent historical Kiro sessions, hooks, results or commits. The unchecked task list is your verification/development queue, not a claim that every feature is missing.
+The existing prototype and handoff were produced with AI assistance before the Kiro phase. Your future changes are the Kiro work. Keep that provenance accurate; do not invent historical Kiro sessions, hooks, results or commits. The unchecked task list is your verification/development queue, not a claim that every feature is missing.
 
 ## 2. The user and the job
 

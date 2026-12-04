@@ -1,6 +1,6 @@
 # Follow-up review — 2026-11-28
 
-This is Codex's independent review, not Kiro's implementation log. The owner has selected a password-protected judge demo with a monthly spending **target** below $10. Preparation is authorized; publication and paid resource creation have not been authorized.
+This is an independent AI review, not Kiro's implementation log. The owner has selected a password-protected judge demo with a monthly spending **target** below $10. Preparation is authorized; publication and paid resource creation have not been authorized.
 
 ## Independently checked in this review
 

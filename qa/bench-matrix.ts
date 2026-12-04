@@ -11,8 +11,8 @@ import { importCase } from '../src/coach/storage';
 import { factsLines, simulationFacts, type SimulationFacts } from '../src/coach/brief-facts';
 import type { Check, Expected } from './bench-lib';
 
-/** Byte copy of docs/evidence/codex/2026-11-29-live-case.json, kept where the build context keeps it (tsc -b compiles tests). */
-export const FROZEN_FILE = 'docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json';
+/** Byte copy of the archived November 29 live case, kept where the build context keeps it (tsc -b compiles tests). */
+export const FROZEN_FILE = 'docs/kiro-handoff/review-evidence/review-2026-11-29-live-case.json';
 export const frozenCase = () => importCase(fs.readFileSync(FROZEN_FILE, 'utf8'));
 
 const board3: IntakeBoardInput = { focusId: 1, players: [

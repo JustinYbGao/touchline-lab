@@ -4,7 +4,7 @@
 
 ## 已核对的候选
 
-Codex 于 2026-12-03 独立核对：
+独立 AI 复核于 2026-12-03 独立核对：
 
 - `release/touchline-lab-context-2026-12-02-judge-candidate-reasoning.tar.gz` 的 SHA-256 为 `c336963b90785c54e2b48e8fab52ad440c4af5a121b0cb8270e550588d8b720f`。
 - 除打包生成的 manifest 外，归档中的文件与工作区对应文件一致。

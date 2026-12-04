@@ -2,7 +2,7 @@
 // latency-brief-pair-1. This checks which sentences appear, in which option, and when they must not: it makes no claim about whether the AI text is right.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import liveExport from '../../../docs/kiro-handoff/review-evidence/codex-2026-11-29-live-case.json';
+import liveExport from '../../../docs/kiro-handoff/review-evidence/review-2026-11-29-live-case.json';
 import fastCell from '../../../docs/kiro-handoff/review-evidence/kiro-latency-brief-pair-1-fast-cell.json';
 import { ENGINE_VERSION, type CaseRevision, type CoachAnalysis, type CoachingBrief } from '../contracts';
 import { activeRevision, recordAnalysis } from '../case';

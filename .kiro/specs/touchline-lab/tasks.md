@@ -2,7 +2,7 @@
 
 **Latest priority, 2026-11-25:** The owner chose continued development in this checkout. Execute [the frontend refresh and integration plan](../../../docs/superpowers/plans/2026-11-25-kiro-frontend-refresh.md) next. The separate full rebuild is no longer selected. The checklist below remains a product-coverage reference; task 5 has already been implemented by Kiro and needs remaining live/browser verification, not duplicate implementation.
 
-> For Kiro: work in the existing checkout where available. Inspect inherited behaviour before implementing. Execute these tasks in dependency order and keep progress grounded in checks. These are deliberately unchecked: the Codex baseline is not evidence of future Kiro execution. A task may be completed by verification of inherited code, a targeted fix, or fresh implementation; record which occurred. Do not require unavailable Codex skills to use this plan.
+> For Kiro: work in the existing checkout where available. Inspect inherited behaviour before implementing. Execute these tasks in dependency order and keep progress grounded in checks. These are deliberately unchecked: the inherited baseline is not evidence of future Kiro execution. A task may be completed by verification of inherited code, a targeted fix, or fresh implementation; record which occurred. Do not require unavailable external skills to use this plan.
 
 **Goal:** Reproduce and finish a usable football coaching product whose AI options are tested through genuine counterexample search and translated into practice.
 

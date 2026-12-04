@@ -24,7 +24,7 @@
 - `qa/bench-matrix.ts`、`qa/bench-run.ts`、`qa/inspect-frozen-evidence.test.ts`。
 - 两次已经结束的实验目录，尤其 `latency-brief-pair-1` 的原始模型结果和复核。
 
-Codex 在 2026-12-01 运行了冻结证据的离线检查，并对照保存的事件记录，确认：
+独立 AI 复核在 2026-12-01 运行了冻结证据的离线检查，并对照保存的事件记录，确认：
 
 | 事实 | 数据 |
 | --- | --- |

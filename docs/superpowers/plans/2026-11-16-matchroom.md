@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Match the selected visual: `/Users/justingao/.codex/generated_images/01a1dd48-7f58-7793-9881-2269d90476c2/exec-d4f25dbd-0de6-450c-8a84-fcc6d5fea2e4.png`.
+- Match the selected visual mock-up retained in the private design archive.
 - All product text must be English. Four independent screens: Scenario, Compare, Stress test, Training.
 - Preserve real AI generation and revision, shared-condition simulation, fast-check counterexamples, reproducible replay, revision history, training and JSON export.
 - Do not change model/provider/configuration, simulation algorithms, sample data or baseline demo behavior.
